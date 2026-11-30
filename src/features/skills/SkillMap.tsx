@@ -3,6 +3,7 @@
 import SkillCard from "./SkillCard";
 import CenterCore from "./CenterCore";
 import SkillConnections from "./SkillConnections";
+import MobileSkillMap from "./MobileSkillMap";
 import { skills } from "./skills.data";
 
 function SkillMap() {
@@ -56,39 +57,7 @@ function SkillMap() {
         ))}
       </div>
 
-      {/* Mobile Skill Map */}
-      <div className="mt-12 lg:hidden">
-        <div className="relative mx-auto mb-10 h-40 w-full max-w-sm">
-          <div
-            aria-hidden="true"
-            className="
-              absolute
-              left-1/2
-              top-1/2
-              h-36
-              w-36
-              -translate-x-1/2
-              -translate-y-1/2
-              rounded-full
-              opacity-25
-              blur-[40px]
-              md:blur-[70px]
-            "
-            style={{
-              background:
-                "radial-gradient(circle, var(--accent-glow), transparent 70%)",
-            }}
-          />
-
-          <CenterCore />
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          {skills.map((skill, index) => (
-            <SkillCard key={skill.name} skill={skill} index={index} mobile />
-          ))}
-        </div>
-      </div>
+      <MobileSkillMap />
     </>
   );
 }

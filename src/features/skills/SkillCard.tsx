@@ -16,69 +16,45 @@ function SkillCard({ skill, index, mobile = false }: SkillCardProps) {
   const Icon = skill.icon;
   const revealRef = useRevealOnView(0.15);
 
+  const cardClassName = mobile
+    ? "skill-card-hover group flex max-w-full items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)]/90 px-3 py-2 shadow-[0_8px_24px_rgba(20,24,40,0.05)] backdrop-blur-md"
+    : "skill-card-hover group flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-[var(--surface)]/90 px-3.5 py-3 shadow-[0_12px_35px_rgba(20,24,40,0.06)] backdrop-blur-none md:backdrop-blur-md sm:px-4";
+
+  const iconClassName = mobile
+    ? "grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink-muted)] transition-all duration-300 group-hover:border-[var(--accent)] group-hover:bg-[var(--accent-soft)] group-hover:text-[var(--accent-strong)]"
+    : "grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] text-[var(--ink-muted)] transition-all duration-300 group-hover:border-[var(--accent)] group-hover:bg-[var(--accent-soft)] group-hover:text-[var(--accent-strong)]";
+
   return (
     <div
       ref={revealRef}
       style={{ "--reveal-delay": `${0.1 + index * 0.05}s` } as CSSProperties}
       className={
-        mobile
-          ? skill.mobileWide
-            ? "relative col-span-2"
-            : "relative"
-          : `absolute z-20 ${skill.position}`
+        mobile ? "relative max-w-full" : `absolute z-20 ${skill.position}`
       }
     >
-      <div
-        className="
-          skill-card-hover
-          group
-          flex
-          items-center
-          gap-3
-          rounded-2xl
-          border
-          border-[var(--line)]
-          bg-[var(--surface)]/90
-          px-3.5
-          py-3
-          shadow-[0_12px_35px_rgba(20,24,40,0.06)]
-          backdrop-blur-none
-          md:backdrop-blur-md
-          sm:px-4
-        "
-      >
+      <div className={cardClassName}>
         <div
-          className="
-            grid
-            h-9
-            w-9
-            shrink-0
-            place-items-center
-            rounded-xl
-            border
-            border-[var(--line)]
-            bg-[var(--surface-soft)]
-            text-[var(--ink-muted)]
-            transition-all
-            duration-300
-            group-hover:border-[var(--accent)]
-            group-hover:bg-[var(--accent-soft)]
-            group-hover:text-[var(--accent-strong)]
-          "
+          className={iconClassName}
         >
-          <Icon size={16} strokeWidth={1.6} />
+          <Icon size={mobile ? 14 : 16} strokeWidth={1.6} />
         </div>
 
-        <div className="min-w-0">
+        <div className={mobile ? "flex min-w-0 items-baseline gap-2" : "min-w-0"}>
           <span
-            className={`block font-display text-[14px] font-medium tracking-[-0.02em] text-[var(--ink)] sm:text-[15px] font-mono ${
-              skill.mobileWide ? "break-words" : "whitespace-nowrap"
+            className={`font-display font-medium tracking-[-0.02em] text-[var(--ink)] font-mono ${
+              mobile
+                ? "break-words text-[11px] leading-tight"
+                : "block text-[14px] sm:text-[15px]"
             }`}
           >
             {skill.name}
           </span>
 
-          <span className="mt-0.5 block font-mono text-[8px] uppercase tracking-[0.14em] text-[var(--ink-faint)]">
+          <span
+            className={`${
+              mobile ? "shrink-0 text-[7px]" : "mt-0.5 block text-[8px]"
+            } font-mono uppercase tracking-[0.14em] text-[var(--ink-faint)]`}
+          >
             {skill.category}
           </span>
         </div>
