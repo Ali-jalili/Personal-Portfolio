@@ -18,7 +18,7 @@ function SkillConnections() {
 
       <line x1="500" y1="300" x2="950" y2="275" stroke="var(--line-strong)" />
 
-      <line x1="500" y1="300" x2="830" y2="520" stroke="var(--line-strong)" />
+      <line x1="500" y1="300" x2="860" y2="455" stroke="var(--line-strong)" />
 
       <line x1="500" y1="300" x2="350" y2="555" stroke="var(--line-strong)" />
 
