@@ -7,6 +7,7 @@ import {
   Layers3,
   Palette,
   Server,
+  Sparkles,
   Terminal,
   Workflow,
   Boxes,
@@ -66,5 +67,11 @@ export const skills = [
     category: "Development",
     icon: Workflow,
     position: "left-[-1%] top-[43%]",
+  },
+  {
+    name: "AI-Assisted Software Development",
+    category: "Development",
+    icon: Sparkles,
+    position: "right-[27%] bottom-[2%]",
   },
 ];
