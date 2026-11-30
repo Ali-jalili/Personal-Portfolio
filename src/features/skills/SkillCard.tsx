@@ -20,7 +20,13 @@ function SkillCard({ skill, index, mobile = false }: SkillCardProps) {
     <div
       ref={revealRef}
       style={{ "--reveal-delay": `${0.1 + index * 0.05}s` } as CSSProperties}
-      className={mobile ? "relative" : `absolute z-20 ${skill.position}`}
+      className={
+        mobile
+          ? skill.mobileWide
+            ? "relative col-span-2"
+            : "relative"
+          : `absolute z-20 ${skill.position}`
+      }
     >
       <div
         className="
@@ -64,7 +70,11 @@ function SkillCard({ skill, index, mobile = false }: SkillCardProps) {
         </div>
 
         <div className="min-w-0">
-          <span className="block break-words font-display text-[14px] font-medium tracking-[-0.02em] text-[var(--ink)] sm:text-[15px] font-mono">
+          <span
+            className={`block font-display text-[14px] font-medium tracking-[-0.02em] text-[var(--ink)] sm:text-[15px] font-mono ${
+              skill.mobileWide ? "break-words" : "whitespace-nowrap"
+            }`}
+          >
             {skill.name}
           </span>
 

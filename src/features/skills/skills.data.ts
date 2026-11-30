@@ -73,5 +73,6 @@ export const skills = [
     category: "Development",
     icon: Sparkles,
     position: "left-[54%] bottom-[2%]",
+    mobileWide: true,
   },
 ];
