@@ -25,6 +25,8 @@ function SkillConnections() {
       <line x1="500" y1="300" x2="105" y2="515" stroke="var(--line-strong)" />
 
       <line x1="500" y1="300" x2="70" y2="280" stroke="var(--line-strong)" />
+
+      <line x1="500" y1="300" x2="690" y2="555" stroke="var(--line-strong)" />
     </svg>
   );
 }

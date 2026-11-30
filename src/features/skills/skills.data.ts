@@ -48,7 +48,7 @@ export const skills = [
     name: "Supabase",
     category: "Data & Backend",
     icon: Server,
-    position: "right-[8%] bottom-[10%]",
+    position: "right-[8%] bottom-[18%]",
   },
   {
     name: "PostgreSQL",
@@ -72,6 +72,6 @@ export const skills = [
     name: "AI-Assisted Software Development",
     category: "Development",
     icon: Sparkles,
-    position: "right-[27%] bottom-[2%]",
+    position: "left-[54%] bottom-[2%]",
   },
 ];
