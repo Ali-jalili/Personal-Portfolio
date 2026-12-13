@@ -7,37 +7,81 @@
 
 @font-face {
   font-family: "Bricolage Grotesque";
-  src: url("./assets/fonts/Bricolage-Variable.woff2.woff2") format("woff2");
-  font-weight: 200 800;
+  src: url("./assets/fonts/BricolageGrotesque-Medium.woff2") format("woff2");
+  font-weight: 500;
   font-style: normal;
   font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./assets/fonts/BricolageGrotesque-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Ali Test";
+  src: url("./assets/fonts/BricolageGrotesque-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "Instrument Jalili Test";
+  src: url("./assets/fonts/InstrumentSerif-Italic.woff2.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: optional;
 }
 
 
 @font-face {
   font-family: "Geist";
-  src: url("./assets/fonts/Geist-Variable.woff2.woff2") format("woff2");
-  font-weight: 100 900;
+  src: url("./assets/fonts/Geist-Regular.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Geist";
+  src: url("./assets/fonts/Geist-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
   font-family: "Geist";
-  src: url("./assets/fonts/Geist-Italic-Variable.woff2.woff2") format("woff2");
-  font-weight: 100 900;
+  src: url("./assets/fonts/Geist-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("./assets/fonts/Geist-Italic.woff2") format("woff2");
+  font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 
-
-
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./assets/fonts/GeistMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
   font-family: "Geist Mono";
-  src: url("./assets/fonts/GeistMono.woff2.woff2") format("woff2");
-  font-weight: 100 900;
+  src: url("./assets/fonts/GeistMono-Medium.woff2") format("woff2");
+  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
@@ -260,6 +304,11 @@
   margin-left: 0;
 }
 
+.hero-name .serif-italic {
+  font-family: inherit;
+  font-style: normal;
+}
+
 @media (max-width: 767px) {
   .hero-name {
     margin-left: 0.5rem;
@@ -272,6 +321,53 @@
   font-weight: 600;
   line-height: 0.88;
   letter-spacing: -0.055em;
+}
+
+/* Keep the title in the system font while testing Bricolage on “Ali” only. */
+.hero-name {
+  font-family: system-ui, sans-serif;
+}
+
+.hero-name > .block:first-child {
+  font-family: "Bricolage Ali Test", sans-serif;
+}
+
+.hero-name > .block:nth-child(2) .serif-italic {
+  font-family: "Instrument Jalili Test", serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hero-name {
+  animation: hero-name-reveal 0.7s var(--ease-out) both;
+}
+
+@keyframes hero-name-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.char-reveal {
+  display: inline-block;
+  will-change: transform, opacity;
+  animation: char-reveal-in 0.9s var(--ease-out) both;
+}
+
+@keyframes char-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .text-display {
@@ -511,23 +607,6 @@
   }
 }
 
-.char-reveal {
-  display: inline-block;
-  will-change: transform, opacity;
-  animation: char-reveal-in 0.9s var(--ease-out) both;
-}
-
-@keyframes char-reveal-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.4em);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .reveal-mask {
   overflow: hidden;
 }
@@ -594,20 +673,6 @@
   transform: translate3d(0, -4px, 0) scale(1.025);
 }
 
-.hero-name {
-  animation: hero-name-reveal 0.7s var(--ease-out) both;
-}
-
-@keyframes hero-name-reveal {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
 
 .project-card-reveal {
   --reveal-duration: 0.65s;

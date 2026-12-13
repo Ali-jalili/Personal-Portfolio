@@ -4,13 +4,7 @@ import { motion } from "framer-motion";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
-function CharReveal({
-  text,
-  italic = false,
-}: {
-  text: string;
-  italic?: boolean;
-}) {
+function CharReveal({ text, italic = false }: { text: string; italic?: boolean }) {
   return (
     <span className={`char-reveal ${italic ? "serif-italic" : ""}`}>
       {text}
