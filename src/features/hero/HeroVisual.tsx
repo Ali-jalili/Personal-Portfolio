@@ -114,7 +114,7 @@ function HeroVisual() {
         <div className="relative flex items-center justify-between">
           <span
             className={`text-[10px] text-[var(--ink-faint)] ${
-              isPersian ? "font-sans" : "font-mono uppercase tracking-[0.18em]"
+              isPersian ? "fa-meta fa-meta-medium" : "font-mono uppercase tracking-[0.18em]"
             }`}
           >
             <span dir={isPersian ? "rtl" : "ltr"}>
@@ -137,7 +137,7 @@ function HeroVisual() {
         <div className="relative mt-8">
           <span
             className={`text-[10px] text-[var(--accent-strong)] ${
-              isPersian ? "font-sans" : "font-mono uppercase tracking-[0.2em]"
+              isPersian ? "fa-eyebrow" : "font-mono uppercase tracking-[0.2em]"
             }`}
           >
             {copy.personalNote}
@@ -151,14 +151,14 @@ function HeroVisual() {
             {titleLines.map((line, index) => (
               <span
                 key={line}
-                className={`block text-5xl text-[var(--ink)] ${
+                className={`block text-[var(--ink)] ${
                   isPersian
                     ? index === 0
-                      ? "font-medium text-[var(--accent-strong)]"
-                      : "font-bold"
+                      ? "fa-card-title fa-card-title-light text-[var(--accent-strong)]"
+                      : "fa-card-title fa-card-title-strong"
                     : index === 0
-                      ? "font-semibold"
-                      : "serif-italic"
+                      ? "text-5xl font-semibold"
+                      : "text-5xl serif-italic"
                 }`}
               >
                 {line}
@@ -193,7 +193,7 @@ function HeroVisual() {
           >
             <span
               className={`text-[9px] text-[var(--ink-faint)] ${
-                isPersian ? "font-sans" : "font-mono uppercase tracking-[0.14em]"
+                isPersian ? "fa-meta" : "font-mono uppercase tracking-[0.14em]"
               }`}
             >
               {copy.problemSolving}
@@ -201,7 +201,7 @@ function HeroVisual() {
 
             <span
               className={`text-[9px] text-[var(--accent-strong)] ${
-                isPersian ? "font-sans" : "font-mono uppercase tracking-[0.14em]"
+                isPersian ? "fa-meta" : "font-mono uppercase tracking-[0.14em]"
               }`}
             >
               {copy.productThinking}

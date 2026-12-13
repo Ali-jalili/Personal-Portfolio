@@ -95,7 +95,7 @@ function Hero() {
           }}
           className={`group mt-8 inline-flex items-center gap-2 text-[var(--ink-faint)] ${
             language === "fa"
-              ? "font-sans text-sm"
+              ? "fa-label"
               : "font-mono text-xs uppercase tracking-[0.18em]"
           }`}
         >

@@ -33,7 +33,7 @@ function HeroIntro() {
       >
         <span
           className={`text-xs text-[var(--ink-faint)] ${
-            isPersian ? "font-sans font-medium" : "font-mono uppercase tracking-[0.16em]"
+            isPersian ? "fa-eyebrow" : "font-mono uppercase tracking-[0.16em]"
           }`}
         >
           {copy.role}
@@ -41,7 +41,7 @@ function HeroIntro() {
 
         <span
           className={`inline-flex items-center gap-2 text-xs text-[var(--ink-faint)] ${
-            isPersian ? "font-sans font-medium" : "font-mono uppercase tracking-[0.16em]"
+            isPersian ? "fa-eyebrow" : "font-mono uppercase tracking-[0.16em]"
           }`}
         >
           <span

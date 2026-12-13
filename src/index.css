@@ -188,6 +188,25 @@ html[lang="fa"] {
   --font-display: "Vazirmatn", sans-serif;
   --font-body: "Vazirmatn", sans-serif;
   --font-serif: "Vazirmatn", sans-serif;
+
+  --fa-size-hero: clamp(6rem, 9.5vw, 8.5rem);
+  --fa-size-section: clamp(2rem, 4vw, 3.5rem);
+  --fa-size-lede: clamp(1.0625rem, 1.5vw, 1.25rem);
+  --fa-size-card-title: clamp(2.25rem, 3.2vw, 2.75rem);
+  --fa-size-label: 0.9375rem;
+  --fa-size-eyebrow: 0.8125rem;
+  --fa-size-meta: 0.8125rem;
+
+  --fa-weight-body: 400;
+  --fa-weight-ui: 500;
+  --fa-weight-section: 700;
+  --fa-weight-display: 800;
+
+  --fa-line-display: 1.2;
+  --fa-line-heading: 1.4;
+  --fa-line-card-title: 1.2;
+  --fa-line-body: 1.9;
+  --fa-line-ui: 1.65;
 }
 
 html[lang="fa"] body,
@@ -196,7 +215,25 @@ html[lang="fa"] .font-sans {
 }
 
 html[lang="fa"] p {
-  line-height: 1.85;
+  line-height: var(--fa-line-body);
+}
+
+@media (max-width: 640px) {
+  html[lang="fa"] {
+    --fa-size-hero: clamp(3.5rem, 18vw, 4.5rem);
+    --fa-size-section: clamp(1.875rem, 6vw, 2.25rem);
+    --fa-size-lede: 1.0625rem;
+    --fa-size-card-title: 2.25rem;
+    --fa-size-meta: 0.75rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  html[lang="fa"] {
+    --fa-size-hero: clamp(4.5rem, 9.5vw, 6rem);
+    --fa-size-section: clamp(2.25rem, 4vw, 3rem);
+    --fa-size-card-title: clamp(2.25rem, 3.2vw, 2.75rem);
+  }
 }
 
 /* =========================================================
@@ -410,32 +447,96 @@ html[lang="fa"] p {
 }
 
 html[lang="fa"] .hero-name {
-  font-family: var(--font-body);
-  letter-spacing: 0;
-  line-height: 1.15;
   margin-inline: 0;
+  font-family: var(--font-display);
+  font-size: var(--fa-size-hero);
+  font-weight: var(--fa-weight-display);
+  line-height: var(--fa-line-display);
+  letter-spacing: normal;
 }
 
 html[lang="fa"] .hero-name > .block:first-child {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: var(--fa-weight-display);
 }
 
 html[lang="fa"] .hero-name > .block:nth-child(2) {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: var(--fa-weight-section);
   color: var(--accent-strong);
 }
 
 html[lang="fa"] .text-heading {
-  font-family: var(--font-body);
-  letter-spacing: 0;
-  line-height: 1.35;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--fa-size-section);
+  font-weight: var(--fa-weight-section);
+  line-height: var(--fa-line-heading);
+  letter-spacing: normal;
 }
 
 html[lang="fa"] .text-lede {
-  line-height: 1.85;
+  font-size: var(--fa-size-lede);
+  font-weight: var(--fa-weight-body);
+  line-height: var(--fa-line-body);
+  letter-spacing: normal;
+}
+
+html[lang="fa"] .text-small,
+html[lang="fa"] .text-sm {
+  font-size: var(--fa-size-label);
+  line-height: var(--fa-line-ui);
+  letter-spacing: normal;
+}
+
+html[lang="fa"] .fa-card-title {
+  font-size: var(--fa-size-card-title);
+  line-height: var(--fa-line-card-title);
+  letter-spacing: normal;
+}
+
+html[lang="fa"] .fa-card-title-light {
+  font-weight: var(--fa-weight-ui);
+}
+
+html[lang="fa"] .fa-card-title-strong {
+  font-weight: var(--fa-weight-section);
+}
+
+html[lang="fa"] .fa-section-label {
+  font-size: 0.875rem;
+  font-weight: var(--fa-weight-ui);
+  line-height: var(--fa-line-ui);
+  letter-spacing: normal;
+}
+
+html[lang="fa"] .fa-eyebrow {
+  font-size: var(--fa-size-eyebrow);
+  font-weight: var(--fa-weight-ui);
+  line-height: var(--fa-line-ui);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+html[lang="fa"] .fa-meta {
+  font-size: var(--fa-size-meta);
+  font-weight: var(--fa-weight-body);
+  line-height: var(--fa-line-ui);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+html[lang="fa"] .fa-meta-medium {
+  font-weight: var(--fa-weight-ui);
+}
+
+html[lang="fa"] .fa-label,
+html[lang="fa"] #hero .btn-primary,
+html[lang="fa"] #hero .btn-ghost {
+  font-size: var(--fa-size-label);
+  font-weight: var(--fa-weight-ui);
+  line-height: var(--fa-line-ui);
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 html[lang="fa"] .data {

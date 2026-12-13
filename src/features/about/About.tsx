@@ -21,7 +21,7 @@ function About() {
           <div className="flex items-center justify-between">
             <span
               className={`text-[15px] text-[var(--ink-faint)] ${
-                isPersian ? "font-sans font-medium" : "font-mono uppercase tracking-[0.18em]"
+                isPersian ? "fa-section-label" : "font-mono uppercase tracking-[0.18em]"
               }`}
             >
               {copy.label}
@@ -29,7 +29,7 @@ function About() {
 
             <span
               className={`${
-                isPersian ? "font-sans font-medium" : "font-mono"
+                isPersian ? "fa-meta fa-meta-medium" : "font-mono"
               } text-[15px] text-[var(--ink-faint)]`}
               dir="ltr"
             >
@@ -70,7 +70,7 @@ function About() {
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[var(--line)] pt-5">
             <span
               className={`text-[11px] text-[var(--ink-faint)] ${
-                isPersian ? "font-sans" : "font-mono uppercase tracking-[0.16em]"
+                isPersian ? "fa-meta" : "font-mono uppercase tracking-[0.16em]"
               }`}
             >
               {copy.location}
@@ -83,7 +83,7 @@ function About() {
 
             <span
               className={`text-[11px] text-[var(--ink-faint)] ${
-                isPersian ? "font-sans" : "font-mono uppercase tracking-[0.16em]"
+                isPersian ? "fa-meta" : "font-mono uppercase tracking-[0.16em]"
               }`}
             >
               {copy.focus}
@@ -96,7 +96,7 @@ function About() {
 
             <span
               className={`text-[11px] text-[var(--accent-strong)] ${
-                isPersian ? "font-sans" : "font-mono uppercase tracking-[0.16em]"
+                isPersian ? "fa-meta" : "font-mono uppercase tracking-[0.16em]"
               }`}
             >
               {copy.availability}
