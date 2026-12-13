@@ -1,9 +1,14 @@
 /** @format */
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { translations } from "../../i18n/translations";
 
 function HeroVisual() {
   const reduceMotion = useReducedMotion();
+  const { language } = useLanguage();
+  const copy = translations[language].hero.visual;
+  const isPersian = language === "fa";
 
   return (
     <motion.div
@@ -105,15 +110,13 @@ function HeroVisual() {
         {/* Header */}
         <div className="relative flex items-center justify-between">
           <span
-            className="
-              font-mono
-              text-[10px]
-              uppercase
-              tracking-[0.18em]
-              text-[var(--ink-faint)]
-            "
+            className={`text-[10px] text-[var(--ink-faint)] ${
+              isPersian ? "font-sans" : "font-mono uppercase tracking-[0.18em]"
+            }`}
           >
-            Ali Jalili
+            <span dir={isPersian ? "rtl" : "ltr"}>
+              {translations[language].hero.nameFull}
+            </span>
           </span>
 
           <span
@@ -123,25 +126,25 @@ function HeroVisual() {
               text-[var(--ink-faint)]
             "
           >
-            2026
+            <span dir="ltr">2026</span>
           </span>
         </div>
 
         {/* Main message */}
         <div className="relative mt-8">
           <span
-            className="
-              font-mono
-              text-[10px]
-              uppercase
-              tracking-[0.2em]
-              text-[var(--accent-strong)]
-            "
+            className={`text-[10px] text-[var(--accent-strong)] ${
+              isPersian ? "font-sans" : "font-mono uppercase tracking-[0.2em]"
+            }`}
           >
-            Personal Note
+            {copy.personalNote}
           </span>
 
-          <h2 className="mt-5 tracking-[-0.055em]">
+          <h2
+            className={`mt-5 ${
+              isPersian ? "leading-[1.35]" : "tracking-[-0.055em]"
+            }`}
+          >
             <span
               className="
                 block
@@ -150,18 +153,15 @@ function HeroVisual() {
                 text-[var(--ink)]
               "
             >
-              Build
+              {copy.build}
             </span>
 
             <span
-              className="
-                serif-italic
-                block
-                text-5xl
-                text-[var(--ink)]
-              "
+              className={`block text-5xl text-[var(--ink)] ${
+                isPersian ? "font-sans" : "serif-italic"
+              }`}
             >
-              with curiosity.
+              {copy.withCuriosity}
             </span>
           </h2>
 
@@ -174,8 +174,7 @@ function HeroVisual() {
               text-[var(--ink-muted)]
             "
           >
-            I&apos;m interested in understanding why things work the way they
-            do, not just how to make them work.
+            {copy.note}
           </p>
         </div>
 
@@ -192,27 +191,19 @@ function HeroVisual() {
             "
           >
             <span
-              className="
-                font-mono
-                text-[9px]
-                uppercase
-                tracking-[0.14em]
-                text-[var(--ink-faint)]
-              "
+              className={`text-[9px] text-[var(--ink-faint)] ${
+                isPersian ? "font-sans" : "font-mono uppercase tracking-[0.14em]"
+              }`}
             >
-              Problem solving
+              {copy.problemSolving}
             </span>
 
             <span
-              className="
-                font-mono
-                text-[9px]
-                uppercase
-                tracking-[0.14em]
-                text-[var(--accent-strong)]
-              "
+              className={`text-[9px] text-[var(--accent-strong)] ${
+                isPersian ? "font-sans" : "font-mono uppercase tracking-[0.14em]"
+              }`}
             >
-              Product thinking
+              {copy.productThinking}
             </span>
           </div>
         </div>

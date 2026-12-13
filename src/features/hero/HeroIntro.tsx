@@ -1,6 +1,8 @@
 /** @format */
 
 import { motion } from "framer-motion";
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { translations } from "../../i18n/translations";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
@@ -13,6 +15,10 @@ function CharReveal({ text, italic = false }: { text: string; italic?: boolean }
 }
 
 function HeroIntro() {
+  const { language } = useLanguage();
+  const copy = translations[language].hero;
+  const isPersian = language === "fa";
+
   return (
     <div className="relative z-[1]">
       {/* Eyebrow */}
@@ -25,11 +31,19 @@ function HeroIntro() {
         }}
         className="flex flex-wrap items-center gap-x-4 gap-y-2"
       >
-        <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-faint)]">
-          Frontend Developer
+        <span
+          className={`text-xs text-[var(--ink-faint)] ${
+            isPersian ? "font-sans font-medium" : "font-mono uppercase tracking-[0.16em]"
+          }`}
+        >
+          {copy.role}
         </span>
 
-        <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-faint)]">
+        <span
+          className={`inline-flex items-center gap-2 text-xs text-[var(--ink-faint)] ${
+            isPersian ? "font-sans font-medium" : "font-mono uppercase tracking-[0.16em]"
+          }`}
+        >
           <span
             aria-hidden="true"
             className="
@@ -45,31 +59,31 @@ function HeroIntro() {
               before:bg-[var(--ok)]
             "
           />
-          Open to opportunities
+          {copy.availability}
         </span>
       </motion.div>
 
       {/* Name */}
       <h1
-        aria-label="Ali Jalili — Frontend Developer"
+        aria-label={copy.nameAccessible}
         className="hero-name mt-4 text-mega text-[var(--ink)]"
       >
-        <span aria-hidden="true" className="block">
-          <CharReveal text="Ali" />
+        <span aria-hidden="true" className="block" dir={isPersian ? "rtl" : "ltr"}>
+          <CharReveal text={copy.nameFirst} />
         </span>
 
-        <span aria-hidden="true" className="block">
-          <CharReveal text="Jalili" italic />
+        <span aria-hidden="true" className="block" dir={isPersian ? "rtl" : "ltr"}>
+          <CharReveal text={copy.nameLast} italic={!isPersian} />
 
-          <span className="serif-italic text-[var(--accent-strong)]">.</span>
+          {!isPersian && (
+            <span className="serif-italic text-[var(--accent-strong)]">.</span>
+          )}
         </span>
       </h1>
 
       {/* Description */}
       <p className="mt-6 block max-w-[58ch] text-lede text-[var(--ink-muted)]">
-        I build modern web applications by turning ideas into real products,
-        learning through hands-on projects, problem solving, and continuous
-        improvement.
+        {copy.description}
       </p>
     </div>
   );

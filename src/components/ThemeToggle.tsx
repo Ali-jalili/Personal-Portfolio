@@ -2,15 +2,18 @@
 
 import { Moon, Sun } from "lucide-react";
 import useTheme from "../hooks/useTheme";
+import { useLanguage } from "../i18n/LanguageProvider";
+import { translations } from "../i18n/translations";
 
 function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
+  const { language } = useLanguage();
 
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label="Toggle theme"
+      aria-label={translations[language].theme.toggle}
       className="
         grid
         h-9

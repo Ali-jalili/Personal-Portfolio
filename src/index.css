@@ -386,6 +386,19 @@
   letter-spacing: -0.035em;
 }
 
+html[lang="fa"] .hero-name {
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  line-height: 1.15;
+  margin-inline: 0;
+}
+
+html[lang="fa"] .text-heading {
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
 .text-lede {
   font-size: clamp(1.05rem, 1.5vw, 1.25rem);
   line-height: 1.7;

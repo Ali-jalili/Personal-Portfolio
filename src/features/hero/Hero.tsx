@@ -7,14 +7,18 @@ import HeroIntro from "./HeroIntro";
 import HeroActions from "./HeroActions";
 import HeroProof from "./HeroProof";
 import HeroVisual from "./HeroVisual";
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { translations } from "../../i18n/translations";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
 function Hero() {
+  const { language } = useLanguage();
+
   return (
     <section
       id="hero"
-      aria-label="Introduction"
+      aria-label={translations[language].hero.ariaLabel}
       className="relative isolate overflow-hidden"
       style={{
         paddingTop: "clamp(5.5rem, 8vw, 7rem)",
@@ -102,7 +106,7 @@ function Hero() {
             text-[var(--ink-faint)]
           "
         >
-          <span>Scroll</span>
+          <span>{translations[language].hero.scroll}</span>
 
           <span
             aria-hidden="true"

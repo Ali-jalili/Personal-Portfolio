@@ -8,19 +8,23 @@ import { Menu, X } from "lucide-react";
 
 import ThemeToggle from "../components/ThemeToggle";
 import { useActiveSection } from "../hooks/useActiveSection";
+import { useLanguage } from "../i18n/LanguageProvider";
+import { translations } from "../i18n/translations";
 
 const navItems = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Process", href: "#how-i-work" },
-  { label: "Resume", href: "#resume" },
-];
+  { key: "about", href: "#about" },
+  { key: "skills", href: "#skills" },
+  { key: "projects", href: "#projects" },
+  { key: "process", href: "#how-i-work" },
+  { key: "resume", href: "#resume" },
+] as const;
 const sectionIds = navItems.map((item) => item.href.slice(1));
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
 function Navbar() {
+  const { language } = useLanguage();
+  const copy = translations[language];
   const [isOpen, setIsOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const [activeSection, setActiveSection] = useActiveSection(sectionIds);
@@ -113,8 +117,9 @@ function Navbar() {
               hover:text-[var(--accent)]
             "
           >
-            Ali Jalili
-            <span className="text-[var(--accent)]">.</span>
+            <span dir="ltr">
+              Ali Jalili<span className="text-[var(--accent)]">.</span>
+            </span>
           </a>
 
           {/* Desktop Navigation */}
@@ -133,11 +138,11 @@ function Navbar() {
                   font-sans
                   text-[14px]
                   font-medium
-                  tracking-[-0.01em]
                   text-[var(--ink-muted)]
                   transition-colors
                   duration-300
                   hover:text-[var(--ink)]
+                  ${language === "fa" ? "tracking-normal" : "tracking-[-0.01em]"}
                   ${
                     activeSection === item.href.slice(1)
                       ? "text-[var(--accent-strong)]"
@@ -152,7 +157,7 @@ function Navbar() {
                     className="absolute inset-0 rounded-full bg-[var(--accent-soft)]"
                   />
                 )}
-                <span className="relative z-10">{item.label}</span>
+                <span className="relative z-10">{copy.nav[item.key]}</span>
               </a>
             ))}
           </div>
@@ -183,7 +188,7 @@ function Navbar() {
                 hover:text-[var(--accent-strong)]
               "
             >
-              Let's Talk
+              {copy.nav.contact}
             </a>
           </div>
 
@@ -194,7 +199,7 @@ function Navbar() {
 
             <button
               type="button"
-              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-label={isOpen ? copy.nav.closeMenu : copy.nav.openMenu}
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
               onClick={() => setIsOpen((prev) => !prev)}
@@ -291,7 +296,7 @@ function Navbar() {
                             : "bg-transparent"
                         }`}
                       />
-                      {item.label}
+                      {copy.nav[item.key]}
                     </a>
                   ))}
 
@@ -315,7 +320,7 @@ function Navbar() {
                       hover:text-white
                     "
                   >
-                    Let's Talk
+                    {copy.nav.contact}
                   </a>
                 </div>
               </motion.div>

@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { translations } from "../../i18n/translations";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
@@ -39,6 +41,14 @@ const socials = [
 ];
 
 function HeroProof() {
+  const { language } = useLanguage();
+  const copy = translations[language].hero.proof;
+  const proofLabels = [
+    copy.projectsBuilt,
+    copy.engineeringFocus,
+    copy.alwaysLearning,
+  ];
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -58,14 +68,17 @@ function HeroProof() {
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         {/* Proof */}
         <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
-          {proof.map((item) => (
+          {proof.map((item, index) => (
             <div key={item.label} className="flex items-baseline gap-2">
-              <span className="data text-data-lg text-[var(--accent-strong)]">
-                {item.value}
+              <span
+                className="data text-data-lg text-[var(--accent-strong)]"
+                dir="ltr"
+              >
+                {index === 0 ? copy.projectsCount : item.value}
               </span>
 
               <span className="text-small text-[var(--ink-faint)]">
-                {item.label}
+                {proofLabels[index]}
               </span>
             </div>
           ))}
@@ -111,7 +124,9 @@ function HeroProof() {
 
                   {/* Full accessible name (the visible mark is an
                       abbreviation that would confuse screen readers). */}
-                  <span className="sr-only">{social.label}</span>
+                  <span className="sr-only">
+                    {social.label === "Email" ? copy.email : social.label}
+                  </span>
                 </a>
               </li>
             );
