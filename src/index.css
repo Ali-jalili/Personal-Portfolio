@@ -189,10 +189,10 @@ html[lang="fa"] {
   --font-body: "Vazirmatn", sans-serif;
   --font-serif: "Vazirmatn", sans-serif;
 
-  --fa-size-hero: clamp(6rem, 9.5vw, 8.5rem);
+  --fa-size-hero: clamp(5.25rem, 8vw, 7.25rem);
   --fa-size-section: clamp(2rem, 4vw, 3.5rem);
   --fa-size-lede: clamp(1.0625rem, 1.5vw, 1.25rem);
-  --fa-size-card-title: clamp(2.25rem, 3.2vw, 2.75rem);
+  --fa-size-card-title: clamp(1.75rem, 2.7vw, 2.125rem);
   --fa-size-label: 0.9375rem;
   --fa-size-eyebrow: 0.8125rem;
   --fa-size-meta: 0.8125rem;
@@ -202,7 +202,7 @@ html[lang="fa"] {
   --fa-weight-section: 700;
   --fa-weight-display: 800;
 
-  --fa-line-display: 1.2;
+  --fa-line-display: 1.28;
   --fa-line-heading: 1.4;
   --fa-line-card-title: 1.2;
   --fa-line-body: 1.9;
@@ -220,17 +220,17 @@ html[lang="fa"] p {
 
 @media (max-width: 640px) {
   html[lang="fa"] {
-    --fa-size-hero: clamp(3.5rem, 18vw, 4.5rem);
+    --fa-size-hero: clamp(3rem, 15.5vw, 4rem);
     --fa-size-section: clamp(1.875rem, 6vw, 2.25rem);
     --fa-size-lede: 1.0625rem;
-    --fa-size-card-title: 2.25rem;
+    --fa-size-card-title: 1.75rem;
     --fa-size-meta: 0.75rem;
   }
 }
 
 @media (min-width: 641px) and (max-width: 1023px) {
   html[lang="fa"] {
-    --fa-size-hero: clamp(4.5rem, 9.5vw, 6rem);
+    --fa-size-hero: clamp(4.5rem, 9vw, 6rem);
     --fa-size-section: clamp(2.25rem, 4vw, 3rem);
     --fa-size-card-title: clamp(2.25rem, 3.2vw, 2.75rem);
   }
@@ -500,6 +500,52 @@ html[lang="fa"] .fa-card-title-light {
 
 html[lang="fa"] .fa-card-title-strong {
   font-weight: var(--fa-weight-section);
+}
+
+html[lang="fa"] #hero .fa-hero-description {
+  max-width: min(100%, 42rem);
+}
+
+html[lang="fa"] #hero .btn-primary,
+html[lang="fa"] #hero .btn-ghost {
+  min-block-size: 2.85rem;
+  padding-block: 0.65rem;
+  padding-inline: 1.1rem;
+  line-height: 1.45;
+}
+
+html[lang="fa"] #hero .fa-hero-note {
+  max-width: 19rem;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+html[lang="fa"] #hero .fa-proof-label {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+html[lang="fa"] #about .fa-about-heading {
+  max-inline-size: 32ch;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: var(--fa-line-heading);
+}
+
+html[lang="fa"] #about .fa-about-story {
+  max-inline-size: 68ch;
+}
+
+html[lang="fa"] #about .fa-about-story p + p {
+  margin-block-start: 1.5rem;
+}
+
+html[lang="fa"] #about .fa-about-meta-row {
+  column-gap: 1.25rem;
+}
+
+html[lang="fa"] #about .fa-about-meta {
+  font-size: 0.75rem;
+  line-height: 1.6;
 }
 
 html[lang="fa"] .fa-section-label {

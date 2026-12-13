@@ -82,7 +82,11 @@ function HeroIntro() {
       </h1>
 
       {/* Description */}
-      <p className="mt-6 block max-w-[58ch] text-lede text-[var(--ink-muted)]">
+      <p
+        className={`mt-6 block max-w-[58ch] text-lede text-[var(--ink-muted)] ${
+          isPersian ? "fa-hero-description" : ""
+        }`}
+      >
         {copy.description}
       </p>
     </div>

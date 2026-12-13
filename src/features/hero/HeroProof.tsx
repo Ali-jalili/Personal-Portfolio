@@ -42,6 +42,7 @@ const socials = [
 
 function HeroProof() {
   const { language, direction } = useLanguage();
+  const isPersian = language === "fa";
   const copy = translations[language].hero.proof;
   const proofLabels = [
     copy.projectsBuilt,
@@ -78,7 +79,11 @@ function HeroProof() {
                 {index === 0 ? copy.projectsCount : item.value}
               </span>
 
-              <span className="text-small text-[var(--ink-faint)]">
+              <span
+                className={`text-small text-[var(--ink-faint)] ${
+                  isPersian ? "fa-proof-label" : ""
+                }`}
+              >
                 {proofLabels[index]}
               </span>
             </div>

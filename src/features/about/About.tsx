@@ -43,7 +43,11 @@ function About() {
 
           {/* Main statement */}
           <div className="mt-12 max-w-5xl">
-            <h2 className="text-heading text-[var(--ink)]">
+            <h2
+              className={`text-heading text-[var(--ink)] ${
+                isPersian ? "fa-about-heading" : ""
+              }`}
+            >
               {copy.headingStart}{" "}
               <span
                 className={`text-[var(--accent-strong)] ${
@@ -56,7 +60,7 @@ function About() {
           </div>
 
           {/* Story */}
-          <div className="mt-8 max-w-3xl">
+          <div className={`mt-8 max-w-3xl ${isPersian ? "fa-about-story" : ""}`}>
             <p className="text-lede text-[var(--ink-muted)]">
               {copy.paragraphs[0]}
             </p>
@@ -71,10 +75,14 @@ function About() {
           </div>
 
           {/* Bottom meta */}
-          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[var(--line)] pt-5">
+          <div
+            className={`mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[var(--line)] pt-5 ${
+              isPersian ? "fa-about-meta-row" : ""
+            }`}
+          >
             <span
               className={`text-[11px] text-[var(--ink-faint)] ${
-                isPersian ? "fa-meta" : "font-mono uppercase tracking-[0.16em]"
+                isPersian ? "fa-meta fa-about-meta" : "font-mono uppercase tracking-[0.16em]"
               }`}
             >
               {copy.location}
@@ -87,7 +95,7 @@ function About() {
 
             <span
               className={`text-[11px] text-[var(--ink-faint)] ${
-                isPersian ? "fa-meta" : "font-mono uppercase tracking-[0.16em]"
+                isPersian ? "fa-meta fa-about-meta" : "font-mono uppercase tracking-[0.16em]"
               }`}
             >
               {copy.focus}
@@ -100,7 +108,7 @@ function About() {
 
             <span
               className={`text-[11px] text-[var(--accent-strong)] ${
-                isPersian ? "fa-meta" : "font-mono uppercase tracking-[0.16em]"
+                isPersian ? "fa-meta fa-about-meta" : "font-mono uppercase tracking-[0.16em]"
               }`}
             >
               {copy.availability}

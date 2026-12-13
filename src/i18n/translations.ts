@@ -90,7 +90,7 @@ export const translations = {
       proof: {
         projectsCount: "۰۴",
         projectsBuilt: "پروژهٔ واقعی",
-        engineeringFocus: "مهندسی نرم‌افزار",
+        engineeringFocus: "تمرکز: مهندسی",
         alwaysLearning: "همیشه در حال یادگیری",
         email: "ایمیل",
       },

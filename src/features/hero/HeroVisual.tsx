@@ -168,13 +168,9 @@ function HeroVisual() {
           </h2>
 
           <p
-            className="
-              mt-5
-              max-w-[260px]
-              text-sm
-              leading-6
-              text-[var(--ink-muted)]
-            "
+            className={`mt-5 max-w-[260px] text-sm leading-6 text-[var(--ink-muted)] ${
+              isPersian ? "fa-hero-note" : ""
+            }`}
           >
             {copy.note}
           </p>
