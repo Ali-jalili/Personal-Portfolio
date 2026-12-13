@@ -4,6 +4,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.tsx";
+import { LanguageProvider } from "./i18n/LanguageProvider";
 // Preload the hero's Semibold face so it is ready before the name is rendered.
 import bricolageFontUrl from "./assets/fonts/BricolageGrotesque-SemiBold.woff2?url";
 import instrumentSerifItalicUrl from "./assets/fonts/InstrumentSerif-Italic.woff2.woff2?url";
@@ -24,6 +25,8 @@ document.head.appendChild(serifFontPreload);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>
   </StrictMode>,
 );
