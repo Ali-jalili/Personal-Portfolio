@@ -54,7 +54,7 @@ function CenterCore() {
         <span
           className="
           absolute
-          -right-1
+          [inset-inline-end:-0.25rem]
           -top-1
           h-2
           w-2
@@ -65,13 +65,9 @@ function CenterCore() {
       </div>
 
       <span
-        className="
-        font-display
-        text-lg
-        font-medium
-        tracking-[-0.025em]
-        text-[var(--ink)]
-      "
+        className={`font-display text-lg font-medium tracking-[-0.025em] text-[var(--ink)] ${
+          isPersian ? "fa-skill-core-title" : ""
+        }`}
       >
         {copy.centerTitle}
       </span>

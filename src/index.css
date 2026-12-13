@@ -592,25 +592,42 @@ html[lang="fa"] .data {
 
 html[lang="fa"] #skills .fa-skills-description {
   max-width: 34rem;
-  font-size: 1rem;
+  font-size: var(--fa-size-lede);
+  font-weight: var(--fa-weight-body);
   line-height: var(--fa-line-body);
+  letter-spacing: normal;
+}
+
+html[lang="fa"] #skills .fa-section-label,
+html[lang="fa"] #skills .fa-meta,
+html[lang="fa"] #skills .fa-skill-category,
+html[lang="fa"] #skills .fa-skill-core-label {
+  color: var(--ink-muted);
 }
 
 html[lang="fa"] #skills .fa-skill-category {
   font-family: var(--font-body);
-  font-size: 0.625rem;
+  font-size: var(--fa-size-meta);
   font-weight: var(--fa-weight-body);
-  line-height: 1.4;
+  line-height: var(--fa-line-ui);
   letter-spacing: normal;
   text-transform: none;
   text-align: end;
 }
 
+html[lang="fa"] #skills .fa-skill-core-title {
+  font-family: var(--font-display);
+  font-size: var(--fa-size-label);
+  font-weight: var(--fa-weight-ui);
+  line-height: var(--fa-line-ui);
+  letter-spacing: normal;
+}
+
 html[lang="fa"] #skills .fa-skill-core-label {
   font-family: var(--font-body);
-  font-size: 0.5625rem;
+  font-size: var(--fa-size-meta);
   font-weight: var(--fa-weight-body);
-  line-height: 1.35;
+  line-height: var(--fa-line-ui);
   letter-spacing: normal;
   text-transform: none;
   white-space: nowrap;
