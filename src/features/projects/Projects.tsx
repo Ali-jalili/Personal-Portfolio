@@ -2,12 +2,20 @@
 
 import { motion } from "framer-motion";
 
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { translations } from "../../i18n/translations";
 import { projects } from "../../data/projects";
 import ProjectShowcase from "./ProjectShowcase";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 function Projects() {
+  const { language } = useLanguage();
+  const copy = translations[language].projects;
+  const projectCount = new Intl.NumberFormat(
+    language === "fa" ? "fa-IR" : "en",
+  ).format(projects.length);
+
   return (
     <section
       id="projects"
@@ -22,7 +30,7 @@ function Projects() {
         >
           <div className="flex items-center justify-between border-t border-[var(--line)] pt-7">
             <span className="font-mono text-[15px] uppercase tracking-[0.18em] text-[var(--ink-faint)]">
-              Projects
+              {copy.sectionLabel}
             </span>
 
             <span className="font-mono text-[15px] text-[var(--ink-faint)]">
@@ -33,20 +41,19 @@ function Projects() {
           <div className="mt-8 flex items-end justify-between gap-8">
             <div className="max-w-2xl">
               <h2 className="text-heading text-[var(--ink)]">
-                Things I&apos;ve{" "}
+                {copy.headingStart}{" "}
                 <span className="serif-italic text-[var(--accent-strong)]">
-                  built.
+                  {copy.headingEmphasis}
                 </span>
               </h2>
 
               <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-[var(--ink-faint)]">
-                Real applications built while learning, exploring ideas, and
-                solving problems.
+                {copy.description}
               </p>
             </div>
 
             <span className="hidden pb-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--ink-faint)] sm:block">
-              {projects.length} projects
+              {projectCount} {copy.countUnit}
             </span>
           </div>
         </motion.div>

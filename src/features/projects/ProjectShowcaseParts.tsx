@@ -1,6 +1,8 @@
 /** @format */
 
 import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { translations } from "../../i18n/translations";
 import type { Project } from "../../types/project";
 import { SHOT_AR } from "./projectShowcaseStyles";
 import TechIcon from "./TechIcon";
@@ -44,6 +46,9 @@ export function DetailsButton({
   onClick: () => void;
   compact?: boolean;
 }) {
+  const { language } = useLanguage();
+  const copy = translations[language].projects;
+
   return (
     <button
       type="button"
@@ -52,16 +57,19 @@ export function DetailsButton({
         compact ? "px-3 py-1 text-[11px]" : "px-3.5 py-1.5 text-[12px]"
       }`}
     >
-      <span>Architecture &amp; Details</span>
+      <span>{copy.architectureDetails}</span>
       <ArrowUpRight size={compact ? 12 : 13} />
     </button>
   );
 }
 
 export function ProductionBadge() {
+  const { language } = useLanguage();
+  const copy = translations[language].projects;
+
   return (
     <span className="rounded-full border border-[var(--line)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--accent-strong)]">
-      Production
+      {copy.production}
     </span>
   );
 }

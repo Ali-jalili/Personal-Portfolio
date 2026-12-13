@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import type { Project } from "../../types/project";
 import { useEffect } from "react";
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { translations } from "../../i18n/translations";
 
 interface ProjectModalProps {
   project: Project | null;
@@ -18,6 +20,9 @@ interface ProjectModalProps {
 }
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const { language } = useLanguage();
+  const copy = translations[language].projects.modal;
+
   useEffect(() => {
     if (!project) return;
 
@@ -59,6 +64,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           {/* Close Button - کاملا شناور روی محتوای داخلی مودال */}
           <button
             onClick={onClose}
+            aria-label={copy.close}
             className="sticky top-0 float-right z-30 rounded-full border border-[var(--line)] bg-[var(--surface-soft)] p-2 text-[var(--ink-muted)] hover:text-[var(--ink)] shadow-md transition"
           >
             <X size={18} />
@@ -67,7 +73,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           {/* Modal Header */}
           <div className="mb-6 pr-10">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent-strong)]">
-              // Case Study & Architecture
+              {copy.caseStudyArchitecture}
             </span>
             <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--ink)] mt-1">
               {project.title}
@@ -82,7 +88,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-4 flex flex-col justify-between">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-faint)] block mb-1">
-                  // Core Challenge
+                  {copy.coreChallenge}
                 </span>
                 <p className="text-xs leading-6 text-[var(--ink-muted)]">
                   {project.problem}
@@ -92,7 +98,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-4">
               <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-faint)] block mb-2">
-                // Engineering Focus
+                {copy.engineeringFocus}
               </span>
               <div className="grid gap-2">
                 {project.focus.map((item, idx) => (
@@ -112,7 +118,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-4">
               <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-faint)] block mb-2">
-                // Key Features
+                {copy.keyFeatures}
               </span>
               <div className="grid gap-2">
                 {project.features.map((feat, idx) => (
@@ -134,7 +140,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           {/* Tech Stack */}
           <div className="mb-8">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-faint)] block mb-2">
-              // Technologies Used
+              {copy.technologiesUsed}
             </span>
             <div className="flex flex-wrap gap-1.5">
               {project.technologies.map((tech) => (
@@ -157,7 +163,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 rel="noopener noreferrer"
                 className="btn-ghost text-xs"
               >
-                <GitBranch size={14} /> Source Code
+                <GitBranch size={14} /> {copy.sourceCode}
               </a>
             )}
             {project.liveUrl && (
@@ -167,7 +173,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 rel="noopener noreferrer"
                 className="btn-primary text-xs"
               >
-                <Globe size={14} /> Live Workspace <ArrowUpRight size={14} />
+                <Globe size={14} /> {copy.liveWorkspace} <ArrowUpRight size={14} />
               </a>
             )}
           </div>

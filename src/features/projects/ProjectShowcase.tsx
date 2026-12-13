@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { projects } from "../../data/projects";
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { translations } from "../../i18n/translations";
 import type { Project } from "../../types/project";
 import ProjectModal from "./ProjectModal";
 import LayeredProjectStage from "./LayeredProjectStage";
@@ -17,30 +19,55 @@ import { MAIN_SHADOW, titleFont } from "./projectShowcaseStyles";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function ProjectShowcase() {
+  const { language, direction } = useLanguage();
   const [activeId, setActiveId] = useState<string>(projects[0]?.id ?? "");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const reduced = useReducedMotion();
+  const copy = translations[language].projects;
+  const formatProjectIndex = (index: number) =>
+    new Intl.NumberFormat(language === "fa" ? "fa-IR" : "en", {
+      minimumIntegerDigits: 2,
+    }).format(index + 1);
+  const localizedProjects: Project[] =
+    language === "fa"
+      ? projects.map((project) => {
+          const localized = translations.fa.projects.items[
+            project.id as keyof typeof translations.fa.projects.items
+          ];
 
-  if (projects.length === 0) return null;
+          return {
+            ...project,
+            ...localized,
+            focus: [...localized.focus],
+            features: [...localized.features],
+          };
+        })
+      : projects;
+  const modalProject = selectedProject
+    ? localizedProjects.find((project) => project.id === selectedProject.id) ??
+      null
+    : null;
+
+  if (localizedProjects.length === 0) return null;
 
   const activeIndex = Math.max(
     0,
-    projects.findIndex((project) => project.id === activeId),
+    localizedProjects.findIndex((project) => project.id === activeId),
   );
-  const active = projects[activeIndex];
+  const active = localizedProjects[activeIndex];
 
   return (
-    <div>
+    <div dir={direction}>
       <div className="hidden lg:block">
         <div className="mt-8 grid grid-cols-[minmax(205px,250px)_minmax(0,1fr)] items-center gap-6 xl:grid-cols-[250px_minmax(0,1fr)] xl:gap-7">
           <div className="relative">
             <div
               aria-hidden="true"
-              className="absolute bottom-3 left-[6px] top-3 w-px bg-[var(--line-strong)]"
+              className="absolute bottom-3 start-[6px] top-3 w-px bg-[var(--line-strong)]"
             />
 
             <ul className="flex flex-col gap-1">
-              {projects.map((project, index) => {
+              {localizedProjects.map((project, index) => {
                 const isActive = project.id === active.id;
 
                 return (
@@ -49,7 +76,7 @@ export default function ProjectShowcase() {
                       type="button"
                       aria-current={isActive ? "true" : undefined}
                       onClick={() => setActiveId(project.id)}
-                      className={`group relative flex w-full items-start gap-2.5 rounded-2xl py-2.5 pl-4 pr-2 text-left transition-colors duration-300 ${
+                      className={`group relative flex w-full items-start gap-2.5 rounded-2xl py-2.5 ps-4 pe-2 text-start transition-colors duration-300 ${
                         isActive
                           ? "bg-[var(--accent-soft)]"
                           : "hover:bg-[var(--surface-soft)]/60"
@@ -57,7 +84,7 @@ export default function ProjectShowcase() {
                     >
                       <span
                         aria-hidden="true"
-                        className={`absolute left-0 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full border-2 transition-all duration-300 ${
+                        className={`absolute start-0 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full border-2 transition-all duration-300 ${
                           isActive
                             ? "border-[var(--accent)] bg-[var(--accent)]"
                             : "border-[var(--line-strong)] bg-[var(--surface)]"
@@ -71,10 +98,10 @@ export default function ProjectShowcase() {
                             : "text-[var(--ink-faint)]"
                         }`}
                       >
-                        {String(index + 1).padStart(2, "0")}
+                        {formatProjectIndex(index)}
                       </span>
 
-                      <span className="flex-1 text-left">
+                      <span className="flex-1 text-start">
                         <span
                           className={`block text-[16px] font-medium tracking-[-0.015em] transition-colors duration-300 ${
                             isActive
@@ -98,7 +125,7 @@ export default function ProjectShowcase() {
 
           <LayeredProjectStage
             active={active}
-            projects={projects}
+            projects={localizedProjects}
             reduced={reduced}
             onSelect={setActiveId}
             onOpen={setSelectedProject}
@@ -108,7 +135,7 @@ export default function ProjectShowcase() {
 
       <div className="mt-6 hidden md:block lg:hidden">
         <div className="flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none]">
-          {projects.map((project, index) => {
+          {localizedProjects.map((project, index) => {
             const isActive = project.id === active.id;
 
             return (
@@ -123,7 +150,7 @@ export default function ProjectShowcase() {
                     : "border-[var(--line)] bg-[var(--surface)] text-[var(--ink-muted)]"
                 }`}
               >
-                {String(index + 1).padStart(2, "0")} {project.title}
+                {formatProjectIndex(index)} {project.title}
               </button>
             );
           })}
@@ -131,7 +158,7 @@ export default function ProjectShowcase() {
 
         <LayeredProjectStage
           active={active}
-          projects={projects}
+          projects={localizedProjects}
           reduced={reduced}
           onSelect={setActiveId}
           onOpen={setSelectedProject}
@@ -140,7 +167,7 @@ export default function ProjectShowcase() {
 
       <div className="mt-6 md:hidden">
         <div className="grid grid-cols-2 gap-2 pb-4">
-          {projects.map((project, index) => {
+          {localizedProjects.map((project, index) => {
             const isActive = project.id === active.id;
 
             return (
@@ -155,7 +182,7 @@ export default function ProjectShowcase() {
                     : "border-[var(--line)] bg-[var(--surface)] text-[var(--ink-muted)]"
                 }`}
               >
-                {String(index + 1).padStart(2, "0")} {project.title}
+                {formatProjectIndex(index)} {project.title}
               </button>
             );
           })}
@@ -175,7 +202,7 @@ export default function ProjectShowcase() {
               <div className="p-3">
                 <ScreenshotFrame
                   src={active.image ?? ""}
-                  alt={`${active.title} interface`}
+                  alt={`${active.title} ${copy.screenshotAlt}`}
                   className="w-full"
                 />
               </div>
@@ -210,7 +237,7 @@ export default function ProjectShowcase() {
       </div>
 
       <ProjectModal
-        project={selectedProject}
+        project={modalProject}
         onClose={() => setSelectedProject(null)}
       />
     </div>

@@ -9,6 +9,8 @@ import {
   useTransform,
 } from "framer-motion";
 import type { Project } from "../../types/project";
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { translations } from "../../i18n/translations";
 import {
   DetailsButton,
   ProductionBadge,
@@ -21,7 +23,8 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const CARD_W = 72;
 const BACK_AR = 1.62;
 const PERSPECTIVE = "81cqw";
-const PERSPECTIVE_ORIGIN = "28.5% calc(50% + 49.3cqw)";
+const PERSPECTIVE_ORIGIN_LTR = "28.5% calc(50% + 49.3cqw)";
+const PERSPECTIVE_ORIGIN_RTL = "71.5% calc(50% + 49.3cqw)";
 const TILT = { x: -1, y: -6.7, z: 2.7 } as const;
 
 const STACK = [
@@ -48,6 +51,9 @@ export default function LayeredProjectStage({
   onSelect,
   onOpen,
 }: LayeredProjectStageProps) {
+  const { language, direction } = useLanguage();
+  const copy = translations[language].projects;
+  const isRtl = direction === "rtl";
   const activeIndex = projects.findIndex((project) => project.id === active.id);
   const stack = Array.from(
     { length: Math.min(STACK.length, projects.length - 1) },
@@ -59,7 +65,10 @@ export default function LayeredProjectStage({
   const smoothX = useSpring(pointerX, { stiffness: 140, damping: 20 });
   const smoothY = useSpring(pointerY, { stiffness: 140, damping: 20 });
   const rotateX = useTransform(smoothY, (v) => TILT.x + v * -0.6);
-  const rotateY = useTransform(smoothX, (v) => TILT.y + v * 0.6);
+  const rotateY = useTransform(
+    smoothX,
+    (v) => (isRtl ? -1 : 1) * (TILT.y + v * 0.6),
+  );
 
   function handlePointerMove(e: PointerEvent<HTMLDivElement>) {
     if (reduced) return;
@@ -74,20 +83,23 @@ export default function LayeredProjectStage({
   }
 
   return (
-    <div className="[container-type:inline-size]">
+    <div className="[container-type:inline-size]" dir={direction}>
       <div
         onPointerMove={handlePointerMove}
         onPointerLeave={resetPointer}
         className="relative py-[3.5cqw]"
         style={{
           perspective: PERSPECTIVE,
-          perspectiveOrigin: PERSPECTIVE_ORIGIN,
+          perspectiveOrigin: isRtl
+            ? PERSPECTIVE_ORIGIN_RTL
+            : PERSPECTIVE_ORIGIN_LTR,
         }}
       >
         {stack.map((project, i) => {
           const s = STACK[i];
           const pos = {
-            left: `${s.left}%`,
+            left: isRtl ? undefined : `${s.left}%`,
+            right: isRtl ? `${s.left}%` : undefined,
             top: `${s.top}%`,
             width: `${s.width}%`,
           };
@@ -96,7 +108,7 @@ export default function LayeredProjectStage({
             <motion.button
               key={project.id}
               type="button"
-              aria-label={`Show ${project.title}`}
+              aria-label={`${copy.showProject} ${project.title}`}
               onClick={() => onSelect(project.id)}
               initial={{ ...pos, opacity: 0, x: reduced ? 0 : 28 }}
               animate={{ ...pos, opacity: 1, x: 0 }}
@@ -112,8 +124,8 @@ export default function LayeredProjectStage({
                 aspectRatio: BACK_AR,
                 y: "-50%",
                 rotateX: TILT.x,
-                rotateY: s.rotateY,
-                rotateZ: TILT.z,
+                rotateY: isRtl ? -s.rotateY : s.rotateY,
+                rotateZ: isRtl ? -TILT.z : TILT.z,
               }}
               className="block cursor-pointer rounded-[24px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
@@ -153,7 +165,7 @@ export default function LayeredProjectStage({
               width: `${CARD_W}%`,
               rotateX,
               rotateY,
-              rotateZ: TILT.z,
+              rotateZ: isRtl ? -TILT.z : TILT.z,
               transformOrigin: "center center",
             }}
           >
@@ -164,7 +176,7 @@ export default function LayeredProjectStage({
               <div className="px-3.5 pb-2.5 pt-3.5">
                 <ScreenshotFrame
                   src={active.image ?? ""}
-                  alt={`${active.title} interface`}
+                  alt={`${active.title} ${copy.screenshotAlt}`}
                   className="w-full"
                 />
               </div>
