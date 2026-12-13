@@ -93,18 +93,11 @@ function Hero() {
             delay: 1,
             ease,
           }}
-          className="
-            group
-            mt-8
-            inline-flex
-            items-center
-            gap-2
-            font-mono
-            text-xs
-            uppercase
-            tracking-[0.18em]
-            text-[var(--ink-faint)]
-          "
+          className={`group mt-8 inline-flex items-center gap-2 text-[var(--ink-faint)] ${
+            language === "fa"
+              ? "font-sans text-sm"
+              : "font-mono text-xs uppercase tracking-[0.18em]"
+          }`}
         >
           <span>{translations[language].hero.scroll}</span>
 

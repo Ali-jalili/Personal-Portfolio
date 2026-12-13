@@ -19,7 +19,7 @@ type LanguageContextValue = {
   toggleLanguage: () => void;
 };
 
-const LANGUAGE_STORAGE_KEY = "personal-portfolio-language";
+export const LANGUAGE_STORAGE_KEY = "personal-portfolio-language";
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 

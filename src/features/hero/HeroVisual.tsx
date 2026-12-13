@@ -9,6 +9,9 @@ function HeroVisual() {
   const { language } = useLanguage();
   const copy = translations[language].hero.visual;
   const isPersian = language === "fa";
+  const titleLines = isPersian
+    ? [copy.withCuriosity, copy.build]
+    : [copy.build, copy.withCuriosity];
 
   return (
     <motion.div
@@ -97,7 +100,7 @@ function HeroVisual() {
           aria-hidden="true"
           className="
             absolute
-            -right-24
+            -end-24
             -top-24
             h-64
             w-64
@@ -145,24 +148,22 @@ function HeroVisual() {
               isPersian ? "leading-[1.35]" : "tracking-[-0.055em]"
             }`}
           >
-            <span
-              className="
-                block
-                text-5xl
-                font-semibold
-                text-[var(--ink)]
-              "
-            >
-              {copy.build}
-            </span>
-
-            <span
-              className={`block text-5xl text-[var(--ink)] ${
-                isPersian ? "font-sans" : "serif-italic"
-              }`}
-            >
-              {copy.withCuriosity}
-            </span>
+            {titleLines.map((line, index) => (
+              <span
+                key={line}
+                className={`block text-5xl text-[var(--ink)] ${
+                  isPersian
+                    ? index === 0
+                      ? "font-medium text-[var(--accent-strong)]"
+                      : "font-bold"
+                    : index === 0
+                      ? "font-semibold"
+                      : "serif-italic"
+                }`}
+              >
+                {line}
+              </span>
+            ))}
           </h2>
 
           <p
@@ -179,7 +180,7 @@ function HeroVisual() {
         </div>
 
         {/* Bottom mindset */}
-        <div className="absolute bottom-7 left-7 right-7">
+        <div className="absolute inset-x-7 bottom-7">
           <div className="h-px bg-[var(--line)]" />
 
           <div

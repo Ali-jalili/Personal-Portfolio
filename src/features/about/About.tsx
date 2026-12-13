@@ -27,7 +27,12 @@ function About() {
               {copy.label}
             </span>
 
-            <span className="font-mono text-[15px] text-[var(--ink-faint)]" dir="ltr">
+            <span
+              className={`${
+                isPersian ? "font-sans font-medium" : "font-mono"
+              } text-[15px] text-[var(--ink-faint)]`}
+              dir="ltr"
+            >
               {copy.sectionNumber}
             </span>
           </div>

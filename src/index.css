@@ -79,6 +79,14 @@
 }
 
 @font-face {
+  font-family: "Vazirmatn";
+  src: url("./assets/fonts/Vazirmatn-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Geist Mono";
   src: url("./assets/fonts/GeistMono-Medium.woff2") format("woff2");
   font-weight: 500;
@@ -174,6 +182,21 @@
   /* ---------- Layout ---------- */
 
   --container: 1200px;
+}
+
+html[lang="fa"] {
+  --font-display: "Vazirmatn", sans-serif;
+  --font-body: "Vazirmatn", sans-serif;
+  --font-serif: "Vazirmatn", sans-serif;
+}
+
+html[lang="fa"] body,
+html[lang="fa"] .font-sans {
+  font-family: var(--font-body);
+}
+
+html[lang="fa"] p {
+  line-height: 1.85;
 }
 
 /* =========================================================
@@ -393,10 +416,31 @@ html[lang="fa"] .hero-name {
   margin-inline: 0;
 }
 
+html[lang="fa"] .hero-name > .block:first-child {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+html[lang="fa"] .hero-name > .block:nth-child(2) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
 html[lang="fa"] .text-heading {
   font-family: var(--font-body);
   letter-spacing: 0;
   line-height: 1.35;
+  font-weight: 700;
+}
+
+html[lang="fa"] .text-lede {
+  line-height: 1.85;
+}
+
+html[lang="fa"] .data {
+  font-family: var(--font-body);
+  font-variant-numeric: normal;
 }
 
 .text-lede {
