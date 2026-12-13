@@ -82,7 +82,7 @@ function HeroActions() {
             size={15}
             strokeWidth={1.5}
             aria-hidden="true"
-            className="opacity-0 -translate-x-1 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+            className="opacity-0 translate-x-1 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
           />
         ) : (
           <ArrowRight

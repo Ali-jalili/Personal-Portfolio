@@ -6,7 +6,7 @@ import { translations } from "../../i18n/translations";
 
 function HeroVisual() {
   const reduceMotion = useReducedMotion();
-  const { language } = useLanguage();
+  const { language, direction } = useLanguage();
   const copy = translations[language].hero.visual;
   const isPersian = language === "fa";
   const titleLines = isPersian
@@ -15,7 +15,8 @@ function HeroVisual() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 24 }}
+      dir={direction}
+      initial={{ opacity: 0, x: isPersian ? -24 : 24 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{
         duration: 0.8,
@@ -180,7 +181,7 @@ function HeroVisual() {
         </div>
 
         {/* Bottom mindset */}
-        <div className="absolute inset-x-7 bottom-7">
+        <div className="absolute [inset-inline:1.75rem] [inset-block-end:1.75rem]">
           <div className="h-px bg-[var(--line)]" />
 
           <div

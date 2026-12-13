@@ -15,12 +15,12 @@ function CharReveal({ text, italic = false }: { text: string; italic?: boolean }
 }
 
 function HeroIntro() {
-  const { language } = useLanguage();
+  const { language, direction } = useLanguage();
   const copy = translations[language].hero;
   const isPersian = language === "fa";
 
   return (
-    <div className="relative z-[1]">
+    <div className="relative z-[1]" dir={direction}>
       {/* Eyebrow */}
       <motion.div
         initial={{ opacity: 0, y: -8 }}

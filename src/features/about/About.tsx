@@ -6,12 +6,16 @@ import { translations } from "../../i18n/translations";
 
 function About() {
   const revealRef = useRevealOnView(0.3);
-  const { language } = useLanguage();
+  const { language, direction } = useLanguage();
   const copy = translations[language].about;
   const isPersian = language === "fa";
 
   return (
-    <section id="about" className="section-tight relative overflow-hidden">
+    <section
+      id="about"
+      dir={direction}
+      className="section-tight relative overflow-hidden"
+    >
       <div className="container">
         <div
           ref={revealRef}
@@ -31,7 +35,7 @@ function About() {
               className={`${
                 isPersian ? "fa-meta fa-meta-medium" : "font-mono"
               } text-[15px] text-[var(--ink-faint)]`}
-              dir="ltr"
+              dir={direction}
             >
               {copy.sectionNumber}
             </span>

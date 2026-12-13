@@ -361,7 +361,7 @@ html[lang="fa"] p {
    ========================================================= */
 
 .hero-name {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 
 .hero-name .serif-italic {
@@ -371,7 +371,7 @@ html[lang="fa"] p {
 
 @media (max-width: 767px) {
   .hero-name {
-    margin-left: 0.5rem;
+    margin-inline-start: 0.5rem;
   }
 }
 

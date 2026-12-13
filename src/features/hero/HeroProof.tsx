@@ -41,7 +41,7 @@ const socials = [
 ];
 
 function HeroProof() {
-  const { language } = useLanguage();
+  const { language, direction } = useLanguage();
   const copy = translations[language].hero.proof;
   const proofLabels = [
     copy.projectsBuilt,
@@ -64,6 +64,7 @@ function HeroProof() {
         border-[var(--line)]
         pt-5
       "
+      dir={direction}
     >
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         {/* Proof */}
@@ -85,7 +86,7 @@ function HeroProof() {
         </div>
 
         {/* Social links */}
-        <ul className="flex items-center gap-2">
+        <ul className="flex items-center gap-2" dir={direction}>
           {socials.map((social) => {
             const isExternal = !social.href.startsWith("mailto:");
 
@@ -115,6 +116,7 @@ function HeroProof() {
                     <span
                       aria-hidden="true"
                       className="font-mono text-xs font-medium"
+                      dir="ltr"
                     >
                       {social.icon}
                     </span>

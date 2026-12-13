@@ -13,11 +13,12 @@ import { translations } from "../../i18n/translations";
 const ease = [0.23, 1, 0.32, 1] as const;
 
 function Hero() {
-  const { language } = useLanguage();
+  const { language, direction } = useLanguage();
 
   return (
     <section
       id="hero"
+      dir={direction}
       aria-label={translations[language].hero.ariaLabel}
       className="relative isolate overflow-hidden"
       style={{
@@ -32,7 +33,7 @@ function Hero() {
         <div
           className="
             absolute
-            left-[45%]
+            [inset-inline-start:45%]
             top-[8%]
             h-[620px]
             w-[620px]
@@ -72,14 +73,14 @@ function Hero() {
             lg:gap-16
           "
         >
-          {/* Left content */}
+          {/* Primary copy follows the language's inline start. */}
           <div className="relative z-10 max-w-3xl">
             <HeroIntro />
             <HeroActions />
             <HeroProof />
           </div>
 
-          {/* Right visual */}
+          {/* Supporting visual follows the copy in the visual reading order. */}
           <HeroVisual />
         </div>
 
