@@ -59,6 +59,37 @@ export const translations = {
       focus: "Focused on frontend development",
       availability: "Open to frontend opportunities",
     },
+    skills: {
+      sectionLabel: "Skills",
+      sectionNumber: "02",
+      headingStart: "The tools I",
+      headingEmphasis: "build with.",
+      description: "The stack I use to turn ideas into working products.",
+      categories: {
+        Core: "Core",
+        "UI & Styling": "UI & Styling",
+        "Data & Backend": "Data & Backend",
+        Development: "Development",
+      },
+      centerTitle: "Building",
+      centerSubtitle: "Product Stack",
+      footerGroups: "Frontend · Data · Tools",
+      technologyCount: "10 technologies",
+      showDetailsFor: "Show details for",
+      descriptions: {
+        React: "A component-based library for building interactive user interfaces.",
+        "Next.js": "A React framework for production web applications and full-stack experiences.",
+        TypeScript: "Typed JavaScript for safer, clearer application development.",
+        JavaScript: "The language behind interactive behavior across the web.",
+        "Tailwind CSS": "Utility-first CSS for building consistent, responsive interfaces.",
+        Supabase: "Open-source backend tools for auth, data, and storage.",
+        PostgreSQL: "A relational database for structured, dependable application data.",
+        "Git / GitHub": "Version control and collaboration for shipping software.",
+        Vite: "Fast development tooling and optimized production builds.",
+        "AI-Assisted Software Development":
+          "AI-assisted workflows for exploring, building, and refining software.",
+      },
+    },
   },
   fa: {
     nav: {
@@ -117,6 +148,45 @@ export const translations = {
       location: "ساکن ایران",
       focus: "با تمرکز بر توسعهٔ فرانت‌اند",
       availability: "آمادهٔ همکاری در حوزهٔ فرانت‌اند",
+    },
+    skills: {
+      sectionLabel: "مهارت‌ها",
+      sectionNumber: "۰۲",
+      headingStart: "ابزارهایی که با آن‌ها",
+      headingEmphasis: "می‌سازم",
+      description:
+        "از این فناوری‌ها برای تبدیل ایده‌ها به محصولاتی واقعی و کاربردی استفاده می‌کنم.",
+      categories: {
+        Core: "پایه",
+        "UI & Styling": "رابط و استایل",
+        "Data & Backend": "داده و بک‌اند",
+        Development: "توسعه",
+      },
+      centerTitle: "ساخت",
+      centerSubtitle: "فناوری‌های فرانت‌اند",
+      footerGroups: "فرانت‌اند · داده · ابزارها",
+      technologyCount: "۱۰ فناوری",
+      showDetailsFor: "نمایش اطلاعات",
+      descriptions: {
+        React:
+          "کتابخانه‌ای مبتنی بر کامپوننت برای ساخت رابط‌های کاربری تعاملی.",
+        "Next.js":
+          "فریم‌ورک React برای ساخت اپلیکیشن‌های وب آمادهٔ انتشار و تجربه‌های فول‌استک.",
+        TypeScript:
+          "JavaScript با نوع‌دهی ایستا برای توسعهٔ امن‌تر و خواناتر اپلیکیشن‌ها.",
+        JavaScript: "زبان برنامه‌نویسی برای پیاده‌سازی رفتارهای تعاملی در وب.",
+        "Tailwind CSS":
+          "ابزار CSS مبتنی بر کلاس‌های کاربردی برای ساخت رابط‌های یکپارچه و واکنش‌گرا.",
+        Supabase:
+          "ابزارهای بک‌اند متن‌باز برای احراز هویت، داده و ذخیره‌سازی.",
+        PostgreSQL:
+          "پایگاه دادهٔ رابطه‌ای برای نگه‌داری داده‌های ساختاریافته و قابل‌اعتماد.",
+        "Git / GitHub":
+          "کنترل نسخه و همکاری تیمی برای توسعه و انتشار نرم‌افزار.",
+        Vite: "ابزار توسعهٔ سریع و تولید نسخهٔ نهاییِ بهینه.",
+        "AI-Assisted Software Development":
+          "استفاده از هوش مصنوعی برای بررسی ایده‌ها، ساخت و بهبود نرم‌افزار.",
+      },
     },
   },
 } as const;

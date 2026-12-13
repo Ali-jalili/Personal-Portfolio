@@ -590,6 +590,32 @@ html[lang="fa"] .data {
   font-variant-numeric: normal;
 }
 
+html[lang="fa"] #skills .fa-skills-description {
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: var(--fa-line-body);
+}
+
+html[lang="fa"] #skills .fa-skill-category {
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  font-weight: var(--fa-weight-body);
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: end;
+}
+
+html[lang="fa"] #skills .fa-skill-core-label {
+  font-family: var(--font-body);
+  font-size: 0.5625rem;
+  font-weight: var(--fa-weight-body);
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}
+
 .text-lede {
   font-size: clamp(1.05rem, 1.5vw, 1.25rem);
   line-height: 1.7;

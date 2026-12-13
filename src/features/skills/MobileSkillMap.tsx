@@ -4,6 +4,8 @@ import { useState } from "react";
 
 import type { LucideIcon } from "lucide-react";
 
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { translations } from "../../i18n/translations";
 import { skills } from "./skills.data";
 
 type Skill = (typeof skills)[number];
@@ -39,9 +41,11 @@ const connectorPaths = [
 
 function MobileSkillMap() {
   const [selectedName, setSelectedName] = useState("React");
+  const { language, direction } = useLanguage();
+  const copy = translations[language].skills;
 
   return (
-    <div className="mt-10 lg:hidden">
+    <div className="mt-10 lg:hidden" dir={direction}>
       <div className="relative mx-auto h-[438px] w-full max-w-[25rem]">
         <svg
           aria-hidden="true"
@@ -84,6 +88,18 @@ function MobileSkillMap() {
             skill={skill}
             selected={skill.name === selectedName}
             onSelect={() => setSelectedName(skill.name)}
+            direction={direction}
+            label={copy.showDetailsFor}
+            category={
+              copy.categories[
+                skill.category as keyof typeof translations.en.skills.categories
+              ]
+            }
+            description={
+              copy.descriptions[
+                skill.name as keyof typeof translations.en.skills.descriptions
+              ]
+            }
           />
         ))}
       </div>
@@ -96,17 +112,31 @@ type MobileSkillNodeProps = {
   skill: Skill;
   selected: boolean;
   onSelect: () => void;
+  direction: "ltr" | "rtl";
+  label: string;
+  category: string;
+  description: string;
 };
 
-function MobileSkillNode({ skill, selected, onSelect }: MobileSkillNodeProps) {
+function MobileSkillNode({
+  skill,
+  selected,
+  onSelect,
+  direction,
+  label,
+  category,
+  description,
+}: MobileSkillNodeProps) {
   const Icon = skill.icon as LucideIcon;
 
   return (
     <button
       type="button"
       aria-pressed={selected}
-      aria-label={`Show details for ${skill.name}`}
+      aria-label={`${label} ${skill.name}`}
+      aria-description={description}
       onClick={onSelect}
+      dir={direction}
       className={`absolute z-10 flex min-h-[58px] items-center gap-2.5 rounded-2xl border px-3 py-2.5 text-left transition-[border-color,background-color,transform,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] ${
         nodePositions[skill.name]
       } ${
@@ -124,16 +154,21 @@ function MobileSkillNode({ skill, selected, onSelect }: MobileSkillNodeProps) {
       >
         <Icon size={15} strokeWidth={1.6} aria-hidden="true" />
         {selected && (
-          <span className="absolute -right-1 -top-1 h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+          <span className="absolute -top-1 [inset-inline-end:-0.25rem] h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
         )}
       </span>
 
       <span className="min-w-0">
-        <span className="block break-words font-mono text-[12px] font-medium leading-[1.25] tracking-[-0.02em] text-[var(--ink)]">
+        <span className="block break-words font-mono text-[12px] font-medium leading-[1.25] tracking-[-0.02em] text-[var(--ink)]" dir="ltr">
           {skill.name}
         </span>
-        <span className="mt-1 block font-mono text-[7px] uppercase tracking-[0.14em] text-[var(--ink-faint)]">
-          {skill.category}
+        <span
+          className={`mt-1 block font-mono text-[7px] uppercase tracking-[0.14em] text-[var(--ink-faint)] ${
+            direction === "rtl" ? "fa-skill-category" : ""
+          }`}
+          dir={direction}
+        >
+          {category}
         </span>
       </span>
     </button>

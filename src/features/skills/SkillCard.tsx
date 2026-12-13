@@ -2,6 +2,8 @@
 
 import { type CSSProperties } from "react";
 import { useRevealOnView } from "../../hooks/useRevealOnView";
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { translations } from "../../i18n/translations";
 import { skills } from "./skills.data";
 
 type Skill = (typeof skills)[number];
@@ -15,6 +17,11 @@ type SkillCardProps = {
 function SkillCard({ skill, index, mobile = false }: SkillCardProps) {
   const Icon = skill.icon;
   const revealRef = useRevealOnView(0.15);
+  const { language, direction } = useLanguage();
+  const copy = translations[language].skills;
+  const isPersian = language === "fa";
+  const descriptionKey = skill.name as keyof typeof translations.en.skills.descriptions;
+  const categoryKey = skill.category as keyof typeof translations.en.skills.categories;
 
   const cardClassName = mobile
     ? "skill-card-hover group flex max-w-full items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)]/90 px-3 py-2 shadow-[0_8px_24px_rgba(20,24,40,0.05)] backdrop-blur-md"
@@ -27,6 +34,9 @@ function SkillCard({ skill, index, mobile = false }: SkillCardProps) {
   return (
     <div
       ref={revealRef}
+      role="group"
+      aria-label={skill.name}
+      aria-description={copy.descriptions[descriptionKey]}
       style={{ "--reveal-delay": `${0.1 + index * 0.05}s` } as CSSProperties}
       className={
         mobile ? "relative max-w-full" : `absolute z-20 ${skill.position}`
@@ -46,6 +56,7 @@ function SkillCard({ skill, index, mobile = false }: SkillCardProps) {
                 ? "break-words text-[11px] leading-tight"
                 : "block text-[14px] sm:text-[15px]"
             }`}
+            dir="ltr"
           >
             {skill.name}
           </span>
@@ -53,9 +64,12 @@ function SkillCard({ skill, index, mobile = false }: SkillCardProps) {
           <span
             className={`${
               mobile ? "shrink-0 text-[7px]" : "mt-0.5 block text-[8px]"
-            } font-mono uppercase tracking-[0.14em] text-[var(--ink-faint)]`}
+            } font-mono uppercase tracking-[0.14em] text-[var(--ink-faint)] ${
+              isPersian ? "fa-skill-category" : ""
+            }`}
+            dir={direction}
           >
-            {skill.category}
+            {copy.categories[categoryKey]}
           </span>
         </div>
       </div>

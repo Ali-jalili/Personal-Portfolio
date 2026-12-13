@@ -2,13 +2,19 @@
 
 import { Code2 } from "lucide-react";
 import { useRevealOnView } from "../../hooks/useRevealOnView";
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { translations } from "../../i18n/translations";
 
 function CenterCore() {
   const revealRef = useRevealOnView();
+  const { language, direction } = useLanguage();
+  const copy = translations[language].skills;
+  const isPersian = language === "fa";
 
   return (
     <div
       ref={revealRef}
+      dir={direction}
       className="
         motion-reveal-core
         absolute
@@ -67,20 +73,15 @@ function CenterCore() {
         text-[var(--ink)]
       "
       >
-        Building
+        {copy.centerTitle}
       </span>
 
       <span
-        className="
-        mt-1
-        font-mono
-        text-[8px]
-        uppercase
-        tracking-[0.16em]
-        text-[var(--ink-faint)]
-      "
+        className={`mt-1 font-mono text-[8px] uppercase tracking-[0.16em] text-[var(--ink-faint)] ${
+          isPersian ? "fa-skill-core-label" : ""
+        }`}
       >
-        Product Stack
+        {copy.centerSubtitle}
       </span>
     </div>
   );
