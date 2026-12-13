@@ -196,7 +196,11 @@ export default function LayeredProjectStage({
                   <DetailsButton compact onClick={() => onOpen(active)} />
                 </div>
 
-                <p className="mt-2 line-clamp-2 text-[12.5px] leading-relaxed text-[var(--ink-muted)]">
+                <p
+                  className={`mt-2 line-clamp-2 text-[12.5px] leading-relaxed text-[var(--ink-muted)] ${
+                    isRtl ? "fa-meta" : ""
+                  }`}
+                >
                   {active.description}
                 </p>
 

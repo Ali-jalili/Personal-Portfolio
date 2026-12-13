@@ -20,6 +20,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function ProjectShowcase() {
   const { language, direction } = useLanguage();
+  const isPersian = language === "fa";
   const [activeId, setActiveId] = useState<string>(projects[0]?.id ?? "");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const reduced = useReducedMotion();
@@ -112,7 +113,11 @@ export default function ProjectShowcase() {
                           {project.title}
                         </span>
 
-                        <span className="mt-1 line-clamp-3 block text-[12px] leading-[1.45] text-[var(--ink-muted)]">
+                        <span
+                          className={`mt-1 line-clamp-3 block text-[12px] leading-[1.45] text-[var(--ink-muted)] ${
+                            isPersian ? "fa-meta" : ""
+                          }`}
+                        >
                           {project.description}
                         </span>
                       </span>

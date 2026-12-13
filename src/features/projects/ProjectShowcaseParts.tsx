@@ -47,6 +47,7 @@ export function DetailsButton({
   compact?: boolean;
 }) {
   const { language } = useLanguage();
+  const isPersian = language === "fa";
   const copy = translations[language].projects;
 
   return (
@@ -55,7 +56,7 @@ export function DetailsButton({
       onClick={onClick}
       className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--accent)] bg-[var(--surface)] font-medium text-[var(--accent-strong)] transition-colors duration-300 hover:bg-[var(--accent)] hover:text-white ${
         compact ? "px-3 py-1 text-[11px]" : "px-3.5 py-1.5 text-[12px]"
-      }`}
+      } ${isPersian ? "fa-meta" : ""}`}
     >
       <span>{copy.architectureDetails}</span>
       <ArrowUpRight size={compact ? 12 : 13} />
@@ -65,10 +66,17 @@ export function DetailsButton({
 
 export function ProductionBadge() {
   const { language } = useLanguage();
+  const isPersian = language === "fa";
   const copy = translations[language].projects;
 
   return (
-    <span className="rounded-full border border-[var(--line)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--accent-strong)]">
+    <span
+      className={`rounded-full border border-[var(--line)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[var(--accent-strong)] ${
+        isPersian
+          ? "fa-meta"
+          : "font-mono text-[9px] uppercase tracking-[0.14em]"
+      }`}
+    >
       {copy.production}
     </span>
   );

@@ -21,6 +21,7 @@ interface ProjectModalProps {
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const { language } = useLanguage();
+  const isPersian = language === "fa";
   const copy = translations[language].projects.modal;
 
   useEffect(() => {
@@ -72,13 +73,29 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           {/* Modal Header */}
           <div className="mb-6 pr-10">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent-strong)]">
+            <span
+              className={`${
+                isPersian
+                  ? "fa-meta"
+                  : "font-mono text-xs uppercase tracking-[0.2em]"
+              } text-[var(--accent-strong)]`}
+            >
               {copy.caseStudyArchitecture}
             </span>
-            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--ink)] mt-1">
+            <h2
+              className={`${
+                isPersian
+                  ? "text-heading"
+                  : "text-2xl md:text-3xl font-semibold tracking-tight"
+              } text-[var(--ink)] mt-1`}
+            >
               {project.title}
             </h2>
-            <p className="text-sm text-[var(--ink-muted)] mt-2 leading-relaxed">
+            <p
+              className={`${
+                isPersian ? "text-sm" : "text-sm leading-relaxed"
+              } text-[var(--ink-muted)] mt-2`}
+            >
               {project.overview}
             </p>
           </div>
@@ -87,24 +104,42 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           <div className="grid md:grid-cols-3 gap-5 mb-8">
             <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-4 flex flex-col justify-between">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-faint)] block mb-1">
+                <span
+                  className={`${
+                    isPersian
+                      ? "fa-meta"
+                      : "font-mono text-[10px] uppercase tracking-wider"
+                  } text-[var(--ink-faint)] block mb-1`}
+                >
                   {copy.coreChallenge}
                 </span>
-                <p className="text-xs leading-6 text-[var(--ink-muted)]">
+                <p
+                  className={`${
+                    isPersian ? "text-sm" : "text-xs leading-6"
+                  } text-[var(--ink-muted)]`}
+                >
                   {project.problem}
                 </p>
               </div>
             </div>
 
             <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-4">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-faint)] block mb-2">
+              <span
+                className={`${
+                  isPersian
+                    ? "fa-meta"
+                    : "font-mono text-[10px] uppercase tracking-wider"
+                } text-[var(--ink-faint)] block mb-2`}
+              >
                 {copy.engineeringFocus}
               </span>
               <div className="grid gap-2">
                 {project.focus.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2 text-xs text-[var(--ink-muted)]"
+                    className={`flex items-start gap-2 ${
+                      isPersian ? "text-sm" : "text-xs"
+                    } text-[var(--ink-muted)]`}
                   >
                     <CheckCircle2
                       size={13}
@@ -117,14 +152,22 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-4">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-faint)] block mb-2">
+              <span
+                className={`${
+                  isPersian
+                    ? "fa-meta"
+                    : "font-mono text-[10px] uppercase tracking-wider"
+                } text-[var(--ink-faint)] block mb-2`}
+              >
                 {copy.keyFeatures}
               </span>
               <div className="grid gap-2">
                 {project.features.map((feat, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2 text-xs text-[var(--ink-muted)]"
+                    className={`flex items-start gap-2 ${
+                      isPersian ? "text-sm" : "text-xs"
+                    } text-[var(--ink-muted)]`}
                   >
                     <Sparkles
                       size={13}
@@ -139,7 +182,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           {/* Tech Stack */}
           <div className="mb-8">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-faint)] block mb-2">
+            <span
+              className={`${
+                isPersian
+                  ? "fa-meta"
+                  : "font-mono text-[10px] uppercase tracking-wider"
+              } text-[var(--ink-faint)] block mb-2`}
+            >
               {copy.technologiesUsed}
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -161,7 +210,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-ghost text-xs"
+                className={`btn-ghost ${isPersian ? "text-sm" : "text-xs"}`}
               >
                 <GitBranch size={14} /> {copy.sourceCode}
               </a>
@@ -171,9 +220,10 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary text-xs"
+                className={`btn-primary ${isPersian ? "text-sm" : "text-xs"}`}
               >
-                <Globe size={14} /> {copy.liveWorkspace} <ArrowUpRight size={14} />
+                <Globe size={14} /> {copy.liveWorkspace}{" "}
+                <ArrowUpRight size={14} />
               </a>
             )}
           </div>
