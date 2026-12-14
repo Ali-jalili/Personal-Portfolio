@@ -2,6 +2,17 @@
 
 export const translations = {
   en: {
+    seo: {
+      title: "Ali Jalili — Frontend Developer",
+      description:
+        "Ali Jalili is a Frontend Developer building modern web applications with React and TypeScript, focused on problem-solving, product thinking, and maintainable code.",
+      ogTitle: "Ali Jalili — Frontend Developer",
+      ogDescription:
+        "I build modern web applications by turning ideas into real products.",
+      twitterTitle: "Ali Jalili — Frontend Developer",
+      twitterDescription:
+        "I build modern web applications by turning ideas into real products.",
+    },
     nav: {
       about: "About",
       skills: "Skills",
@@ -196,6 +207,17 @@ export const translations = {
     },
   },
   fa: {
+    seo: {
+      title: "علی جلیلی — توسعه‌دهندهٔ فرانت‌اند",
+      description:
+        "علی جلیلی، توسعه‌دهندهٔ فرانت‌اند؛ سازندهٔ اپلیکیشن‌های وب مدرن با React و TypeScript، با تمرکز بر حل مسئله، نگاه محصول‌محور و کدنویسی نگه‌داری‌پذیر.",
+      ogTitle: "علی جلیلی — توسعه‌دهندهٔ فرانت‌اند",
+      ogDescription:
+        "ایده‌ها را به محصولاتی واقعی تبدیل می‌کنم و اپلیکیشن‌های وب مدرن می‌سازم.",
+      twitterTitle: "علی جلیلی — توسعه‌دهندهٔ فرانت‌اند",
+      twitterDescription:
+        "ایده‌ها را به محصولاتی واقعی تبدیل می‌کنم و اپلیکیشن‌های وب مدرن می‌سازم.",
+    },
     nav: {
       about: "دربارهٔ من",
       skills: "مهارت‌ها",
@@ -456,14 +478,14 @@ export const translations = {
         },
         formflow: {
           description:
-            "پلتفرمی فول‌استک برای ساخت، انتشار و مدیریت فرم‌ها؛ با فرم‌ساز کشیدن‌ورهاکردن، پیش‌نمایش زنده، ثبت امن پاسخ‌ها و صندوق پاسخ‌های قابل‌جست‌وجو.",
+            "پلتفرمی فول‌استک برای ساخت، انتشار و مدیریت فرم‌ها با امکاناتی از جمله فرم‌ساز با قابلیت کشیدن و رها کردن، پیش‌نمایش زنده، ثبت امن پاسخ‌ها و صندوق پاسخ‌های قابل‌جست‌وجو.",
           overview:
             "FormFlow اپلیکیشنی فول‌استک برای ساخت و انتشار فرم، بدون نیاز به نوشتن کد اختصاصی فرم است. این پلتفرم فرم‌ساز بصری، پیش‌نویس‌های قابل‌بازیابی، ثبت عمومیِ اعتبارسنجی‌شده و داشبورد پاسخ‌های قابل‌جست‌وجو و صفحه‌بندی‌شده را یک‌جا فراهم می‌کند. ذخیرهٔ فرم و ثبت پاسخ با RPCهای PostgreSQL انجام می‌شود و Row Level Security از داده‌های حساب و فرم محافظت می‌کند.",
           problem:
             "ساخت و نگه‌داری فرم‌ها اغلب به طراحی رابط و اعتبارسنجی اختصاصی از ابتدا نیاز دارد. FormFlow روندی بصری برای سازندگان فرم فراهم می‌کند و هم‌زمان مالکیت داده، قواعد ثبت پاسخ و ماندگاری داده را در لایهٔ پایگاه داده اعمال می‌کند.",
           focus: [
             "معماری React مبتنی بر قابلیت و کامپوننت‌های قابل‌بازاستفاده",
-            "ویرایش فرم با کشیدن‌ور‌هاکردن و React Hook Form",
+            "ویرایش فرم با قابلیت کشیدن و رها کردن و React Hook Form",
             "پیش‌نمایش زنده و پیش‌نویس‌های سمت کاربرِ قابل‌بازیابی",
             "همگام‌سازی وضعیت سرور و مدیریت کش با TanStack Query",
             "ذخیرهٔ اتمیک فرم و اعتبارسنجی سمت سرور با RPCهای PostgreSQL",

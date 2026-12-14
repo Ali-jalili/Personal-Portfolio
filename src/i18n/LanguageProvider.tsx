@@ -8,6 +8,7 @@ import {
   useState,
   type PropsWithChildren,
 } from "react";
+import { translations } from "./translations";
 
 export type Language = "en" | "fa";
 export type TextDirection = "ltr" | "rtl";
@@ -39,8 +40,24 @@ export function LanguageProvider({ children }: PropsWithChildren) {
   const direction: TextDirection = language === "fa" ? "rtl" : "ltr";
 
   useLayoutEffect(() => {
+    const metadata = translations[language].seo;
+
     document.documentElement.lang = language;
     document.documentElement.dir = direction;
+    document.title = metadata.title;
+
+    const metaContent: Record<string, string> = {
+      'meta[name="description"]': metadata.description,
+      'meta[property="og:title"]': metadata.ogTitle,
+      'meta[property="og:description"]': metadata.ogDescription,
+      'meta[name="twitter:title"]': metadata.twitterTitle,
+      'meta[name="twitter:description"]': metadata.twitterDescription,
+    };
+
+    for (const [selector, content] of Object.entries(metaContent)) {
+      const meta = document.querySelector<HTMLMetaElement>(selector);
+      if (meta) meta.content = content;
+    }
 
     try {
       window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
