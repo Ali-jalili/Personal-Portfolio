@@ -2,6 +2,8 @@
 
 import { ArrowUpRight, Mail } from "lucide-react";
 import { useRevealOnView } from "../../hooks/useRevealOnView";
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { translations } from "../../i18n/translations";
 
 const socials = [
   {
@@ -16,9 +18,16 @@ const socials = [
 
 function Contact() {
   const revealRef = useRevealOnView(0.25);
+  const { language, direction } = useLanguage();
+  const copy = translations[language].contact;
+  const isPersian = language === "fa";
 
   return (
-    <section id="contact" className="section-tight relative overflow-hidden">
+    <section
+      id="contact"
+      dir={direction}
+      className="section-tight relative overflow-hidden"
+    >
       <div className="container">
         <div
           ref={revealRef}
@@ -27,25 +36,22 @@ function Contact() {
           {/* Header */}
           <div className="flex items-center justify-between">
             <span
-              className="
-                font-mono
-                text-[15px]
-                uppercase
-                tracking-[0.18em]
-                text-[var(--ink-faint)]
-              "
+              className={`text-[var(--ink-faint)] ${
+                isPersian
+                  ? "fa-section-label"
+                  : "font-mono text-[15px] uppercase tracking-[0.18em]"
+              }`}
             >
-              Contact
+              {copy.label}
             </span>
 
             <span
-              className="
-                font-mono
-                text-[15px]
-                text-[var(--ink-faint)]
-              "
+              dir={direction}
+              className={`${
+                isPersian ? "fa-meta fa-meta-medium" : "font-mono text-[15px]"
+              } text-[var(--ink-faint)]`}
             >
-              07
+              {copy.sectionNumber}
             </span>
           </div>
 
@@ -54,17 +60,18 @@ function Contact() {
             <h2
               className="
                 text-heading
+                text-start
+                text-balance
                 text-[var(--ink)]
               "
             >
-              Open to building{" "}
+              {copy.headingStart}{" "}
               <span
-                className="
-                  serif-italic
-                  text-[var(--accent-strong)]
-                "
+                className={`${
+                  isPersian ? "font-sans" : "serif-italic"
+                } text-[var(--accent-strong)]`}
               >
-                something useful.
+                {copy.headingEmphasis}
               </span>
             </h2>
 
@@ -72,12 +79,12 @@ function Contact() {
               className="
                 mt-5
                 max-w-2xl
+                text-start
                 text-lede
                 text-[var(--ink-muted)]
               "
             >
-              I&apos;m open to opportunities where I can contribute my skills,
-              learn through collaboration, and grow as a frontend developer.
+              {copy.description}
             </p>
           </div>
 
@@ -92,18 +99,20 @@ function Contact() {
             >
               <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
 
-              <span>Start a conversation</span>
+              <span className={isPersian ? "fa-label" : ""}>
+                {copy.startConversation}
+              </span>
 
               <ArrowUpRight
                 size={16}
                 strokeWidth={1.5}
                 aria-hidden="true"
-                className="
+                className={`
                   transition-transform
                   duration-200
-                  group-hover:translate-x-0.5
                   group-hover:-translate-y-0.5
-                "
+                  ${isPersian ? "group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5"}
+                `}
               />
             </a>
 
@@ -116,18 +125,18 @@ function Contact() {
                 rel="noopener noreferrer"
                 className="btn-ghost group inline-flex items-center gap-2"
               >
-                <span>{social.label}</span>
+                <span dir="ltr">{social.label}</span>
 
                 <ArrowUpRight
                   size={14}
                   strokeWidth={1.5}
                   aria-hidden="true"
-                  className="
+                  className={`
                     transition-transform
                     duration-200
-                    group-hover:translate-x-0.5
                     group-hover:-translate-y-0.5
-                  "
+                    ${isPersian ? "group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5"}
+                  `}
                 />
               </a>
             ))}
@@ -148,15 +157,13 @@ function Contact() {
             "
           >
             <span
-              className="
-                font-mono
-                text-[11px]
-                uppercase
-                tracking-[0.16em]
-                text-[var(--ink-faint)]
-              "
+              className={`text-[var(--ink-faint)] ${
+                isPersian
+                  ? "fa-meta"
+                  : "font-mono text-[11px] uppercase tracking-[0.16em]"
+              }`}
             >
-              Based in Iran
+              {copy.location}
             </span>
 
             <span
@@ -171,16 +178,17 @@ function Contact() {
             />
 
             <span
-              className="
+              className={`
                 inline-flex
                 items-center
                 gap-2
-                font-mono
-                text-[11px]
-                uppercase
-                tracking-[0.16em]
                 text-[var(--accent-strong)]
-              "
+                ${
+                  isPersian
+                    ? "fa-meta fa-meta-medium"
+                    : "font-mono text-[11px] uppercase tracking-[0.16em]"
+                }
+              `}
             >
               <span
                 aria-hidden="true"
@@ -197,7 +205,7 @@ function Contact() {
                   before:bg-[var(--ok)]
                 "
               />
-              Open to opportunities
+              {copy.availability}
             </span>
 
             <span
@@ -212,15 +220,13 @@ function Contact() {
             />
 
             <span
-              className="
-                font-mono
-                text-[11px]
-                uppercase
-                tracking-[0.16em]
-                text-[var(--ink-faint)]
-              "
+              className={`text-[var(--ink-faint)] ${
+                isPersian
+                  ? "fa-meta"
+                  : "font-mono text-[11px] uppercase tracking-[0.16em]"
+              }`}
             >
-              Junior Frontend Developer
+              {copy.role}
             </span>
           </div>
         </div>

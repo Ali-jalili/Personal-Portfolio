@@ -120,6 +120,18 @@ export const translations = {
         availability: "Open to opportunities",
       },
     },
+    contact: {
+      label: "Contact",
+      sectionNumber: "07",
+      headingStart: "Open to building",
+      headingEmphasis: "something useful.",
+      description:
+        "I'm open to opportunities where I can contribute my skills, learn through collaboration, and grow as a frontend developer.",
+      startConversation: "Start a conversation",
+      location: "Based in Iran",
+      availability: "Open to opportunities",
+      role: "Frontend Developer",
+    },
     skills: {
       sectionLabel: "Skills",
       sectionNumber: "02",
@@ -298,6 +310,18 @@ export const translations = {
         development: "توسعه با نگاه محصول‌محور",
         availability: "آمادهٔ همکاری",
       },
+    },
+    contact: {
+      label: "ارتباط",
+      sectionNumber: "۰۷",
+      headingStart: "آماده‌ام برای ساختِ",
+      headingEmphasis: "چیزی کاربردی.",
+      description:
+        "آماده‌ام در فرصت‌های همکاری مهارت‌هایم را به کار بگیرم، با همکاری یاد بگیرم و به‌عنوان توسعه‌دهندهٔ فرانت‌اند رشد کنم.",
+      startConversation: "شروع گفتگو",
+      location: "ساکن ایران",
+      availability: "آمادهٔ همکاری",
+      role: "توسعه‌دهندهٔ فرانت‌اند",
     },
     skills: {
       sectionLabel: "مهارت‌ها",
