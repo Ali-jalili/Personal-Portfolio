@@ -25,9 +25,12 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 function getInitialLanguage(): Language {
   try {
-    return window.localStorage.getItem(LANGUAGE_STORAGE_KEY) === "fa" ? "fa" : "en";
+    const savedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return savedLanguage === "en" || savedLanguage === "fa"
+      ? savedLanguage
+      : "fa";
   } catch {
-    return "en";
+    return "fa";
   }
 }
 
