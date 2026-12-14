@@ -32,9 +32,10 @@ export default function ProjectShowcase() {
   const localizedProjects: Project[] =
     language === "fa"
       ? projects.map((project) => {
-          const localized = translations.fa.projects.items[
-            project.id as keyof typeof translations.fa.projects.items
-          ];
+          const localized =
+            translations.fa.projects.items[
+              project.id as keyof typeof translations.fa.projects.items
+            ];
 
           return {
             ...project,
@@ -45,8 +46,8 @@ export default function ProjectShowcase() {
         })
       : projects;
   const modalProject = selectedProject
-    ? localizedProjects.find((project) => project.id === selectedProject.id) ??
-      null
+    ? (localizedProjects.find((project) => project.id === selectedProject.id) ??
+      null)
     : null;
 
   if (localizedProjects.length === 0) return null;
@@ -181,7 +182,7 @@ export default function ProjectShowcase() {
                 type="button"
                 aria-current={isActive ? "true" : undefined}
                 onClick={() => setActiveId(project.id)}
-                className={`w-full rounded-full border px-3 py-2 text-left font-mono text-[11px] transition-colors ${
+                className={`w-full rounded-full border px-3 py-2 text-start font-mono text-[11px] transition-colors ${
                   isActive
                     ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-strong)]"
                     : "border-[var(--line)] bg-[var(--surface)] text-[var(--ink-muted)]"

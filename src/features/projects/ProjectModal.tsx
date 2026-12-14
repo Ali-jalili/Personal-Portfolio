@@ -66,13 +66,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           <button
             onClick={onClose}
             aria-label={copy.close}
-            className="sticky top-0 float-right z-30 rounded-full border border-[var(--line)] bg-[var(--surface-soft)] p-2 text-[var(--ink-muted)] hover:text-[var(--ink)] shadow-md transition"
+            className="sticky top-0 float-end z-30 rounded-full border border-[var(--line)] bg-[var(--surface-soft)] p-2 text-[var(--ink-muted)] hover:text-[var(--ink)] shadow-md transition"
           >
             <X size={18} />
           </button>
 
           {/* Modal Header */}
-          <div className="mb-6 pr-10">
+          <div className="mb-6 pe-10">
             <span
               className={`${
                 isPersian
@@ -101,7 +101,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
 
           {/* Grid Information */}
-          <div className="grid md:grid-cols-3 gap-5 mb-8">
+          <div
+            className={`mb-8 grid gap-5 ${
+              isPersian ? "lg:grid-cols-3" : "md:grid-cols-3"
+            }`}
+          >
             <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-4 flex flex-col justify-between">
               <div>
                 <span
