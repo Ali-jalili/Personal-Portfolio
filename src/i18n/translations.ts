@@ -88,6 +88,22 @@ export const translations = {
       ],
       sequence: "Explore → Build → Improve",
     },
+    currently: {
+      label: "Currently",
+      sectionNumber: "05",
+      headingStart: "Exploring the",
+      headingEmphasis: "next challenges.",
+      introduction:
+        "I'm developing my skills in modern frontend development, exploring application architecture, and taking on more complex engineering challenges.",
+      focus: {
+        building: { label: "Building", description: "Real-world Applications" },
+        exploring: {
+          label: "Exploring",
+          description: "Application Architecture",
+        },
+        goal: { label: "Goal", description: "Open to opportunities" },
+      },
+    },
     skills: {
       sectionLabel: "Skills",
       sectionNumber: "02",
@@ -228,6 +244,28 @@ export const translations = {
         },
       ],
       sequence: "بررسی ← ساخت ← بهبود",
+    },
+    currently: {
+      label: "این روزها",
+      sectionNumber: "۰۵",
+      headingStart: "در مسیرِ",
+      headingEmphasis: "چالش‌های تازه.",
+      introduction:
+        "مهارت‌هایم را در توسعهٔ فرانت‌اند مدرن تقویت می‌کنم، معماری اپلیکیشن را بررسی می‌کنم و سراغ چالش‌های مهندسی پیچیده‌تر می‌روم.",
+      focus: {
+        building: {
+          label: "در حال ساخت",
+          description: "اپلیکیشن‌های واقعی و کاربردی",
+        },
+        exploring: {
+          label: "در حال بررسی",
+          description: "معماری اپلیکیشن",
+        },
+        goal: {
+          label: "هدف",
+          description: "آمادهٔ بررسی فرصت‌های همکاری",
+        },
+      },
     },
     skills: {
       sectionLabel: "مهارت‌ها",
