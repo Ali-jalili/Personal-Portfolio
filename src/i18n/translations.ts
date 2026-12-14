@@ -104,6 +104,22 @@ export const translations = {
         goal: { label: "Goal", description: "Open to opportunities" },
       },
     },
+    resume: {
+      label: "Resume",
+      sectionNumber: "06",
+      cvLabel: "Curriculum Vitae",
+      headingStart: "A closer look at my",
+      headingEmphasis: "work and capabilities.",
+      description:
+        "A summary of my projects, technical skills, and experience building modern web applications.",
+      viewCv: "View CV",
+      downloadPdf: "Download PDF",
+      metadata: {
+        projects: "Real-world Projects",
+        development: "Product-focused Development",
+        availability: "Open to opportunities",
+      },
+    },
     skills: {
       sectionLabel: "Skills",
       sectionNumber: "02",
@@ -265,6 +281,22 @@ export const translations = {
           label: "هدف",
           description: "آمادهٔ بررسی فرصت‌های همکاری",
         },
+      },
+    },
+    resume: {
+      label: "رزومه",
+      sectionNumber: "۰۶",
+      cvLabel: "سوابق و توانمندی‌ها",
+      headingStart: "نگاهی نزدیک‌تر به",
+      headingEmphasis: "کارها و توانمندی‌هایم.",
+      description:
+        "این رزومه خلاصه‌ای از پروژه‌ها، مهارت‌های فنی و تجربه‌ای است که از ساخت اپلیکیشن‌های وب مدرن به دست آورده‌ام.",
+      viewCv: "مشاهدهٔ رزومه",
+      downloadPdf: "دریافت فایل PDF",
+      metadata: {
+        projects: "پروژه‌های واقعی",
+        development: "توسعه با نگاه محصول‌محور",
+        availability: "آمادهٔ همکاری",
       },
     },
     skills: {

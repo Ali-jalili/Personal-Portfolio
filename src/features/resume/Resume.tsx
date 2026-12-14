@@ -2,25 +2,41 @@
 
 import { ArrowDownToLine, ArrowUpRight, FileText } from "lucide-react";
 import { useRevealOnView } from "../../hooks/useRevealOnView";
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { translations } from "../../i18n/translations";
 
 function Resume() {
   const revealRef = useRevealOnView(0.2);
+  const { language, direction } = useLanguage();
+  const copy = translations[language].resume;
+  const isPersian = language === "fa";
 
   return (
     <section
       id="resume"
+      dir={direction}
       className="section-tight relative overflow-hidden py-8 md:py-10"
     >
       <div className="container">
         <div ref={revealRef}>
           {/* Header */}
           <div className="flex items-center justify-between border-t border-[var(--line)] pt-6">
-            <span className="font-mono text-[15px] uppercase tracking-[0.18em] text-[var(--ink-faint)]">
-              Resume
+            <span
+              className={`${
+                isPersian
+                  ? "fa-section-label"
+                  : "font-mono text-[15px] uppercase tracking-[0.18em]"
+              } text-[var(--ink-faint)]`}
+            >
+              {copy.label}
             </span>
 
-            <span className="font-mono text-[15px] text-[var(--ink-faint)]">
-              06
+            <span
+              className={`${
+                isPersian ? "fa-meta fa-meta-medium" : "font-mono text-[15px]"
+              } text-[var(--ink-faint)]`}
+            >
+              {copy.sectionNumber}
             </span>
           </div>
 
@@ -32,7 +48,7 @@ function Resume() {
               className="
                 pointer-events-none
                 absolute
-                -right-16
+                -end-16
                 -top-16
                 h-44
                 w-44
@@ -47,7 +63,7 @@ function Resume() {
               className="
                 pointer-events-none
                 absolute
-                -right-7
+                -end-7
                 -top-7
                 h-28
                 w-28
@@ -92,29 +108,38 @@ function Resume() {
                     />
                   </div>
 
-                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ink-faint)]">
-                    Curriculum Vitae
+                  <span
+                    className={`${
+                      isPersian
+                        ? "fa-meta fa-meta-medium"
+                        : "font-mono text-[9px] uppercase tracking-[0.16em]"
+                    } text-[var(--ink-faint)]`}
+                  >
+                    {copy.cvLabel}
                   </span>
                 </div>
 
-                <h2 className="text-heading text-[var(--ink)]">
-                  A closer look at my{" "}
-                  <span className="serif-italic text-[var(--accent-strong)]">
-                    work and capabilities.
+                <h2 className="text-heading text-start text-balance text-[var(--ink)]">
+                  {copy.headingStart}{" "}
+                  <span
+                    className={`${
+                      isPersian ? "font-sans" : "serif-italic"
+                    } text-[var(--accent-strong)]`}
+                  >
+                    {copy.headingEmphasis}
                   </span>
                 </h2>
 
                 <p
-                  className="
+                  className={`
                     mt-4
                     max-w-xl
-                    text-[14px]
-                    leading-7
+                    text-start
+                    ${isPersian ? "text-sm" : "text-[14px] leading-7"}
                     text-[var(--ink-muted)]
-                  "
+                  `}
                 >
-                  A summary of my projects, technical skills, and experience
-                  building modern web applications.
+                  {copy.description}
                 </p>
               </div>
 
@@ -142,12 +167,18 @@ function Resume() {
                     hover:-translate-y-0.5
                   "
                 >
-                  <span className="relative z-10 font-mono text-[9px] font-medium uppercase tracking-[0.14em]">
-                    View CV
+                  <span
+                    className={`relative z-10 text-start ${
+                      isPersian
+                        ? "fa-label"
+                        : "font-mono text-[9px] font-medium uppercase tracking-[0.14em]"
+                    }`}
+                  >
+                    {copy.viewCv}
                   </span>
 
                   <span
-                    className="
+                    className={`
                       relative
                       z-10
                       flex
@@ -159,9 +190,9 @@ function Resume() {
                       border-white/20
                       transition-transform
                       duration-300
-                      group-hover:translate-x-0.5
                       group-hover:-translate-y-0.5
-                    "
+                      ${isPersian ? "group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5"}
+                    `}
                   >
                     <ArrowUpRight size={13} strokeWidth={1.7} />
                   </span>
@@ -199,8 +230,14 @@ function Resume() {
                     hover:text-[var(--ink)]
                   "
                 >
-                  <span className="font-mono text-[9px] font-medium uppercase tracking-[0.14em]">
-                    Download PDF
+                  <span
+                    className={`text-start ${
+                      isPersian
+                        ? "fa-label"
+                        : "font-mono text-[9px] font-medium uppercase tracking-[0.14em]"
+                    }`}
+                  >
+                    {copy.downloadPdf}
                   </span>
 
                   <ArrowDownToLine
@@ -232,26 +269,48 @@ function Resume() {
                 md:px-9
               "
             >
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-faint)]">
-                Real-world Projects
+              <span
+                className={`${
+                  isPersian
+                    ? "fa-meta"
+                    : "font-mono text-[11px] uppercase tracking-[0.14em]"
+                } text-[var(--ink-faint)]`}
+              >
+                {copy.metadata.projects}
               </span>
 
               <span
                 aria-hidden="true"
-                className="hidden h-3 w-px bg-[var(--line-strong)] sm:block"
+                className={`hidden h-3 w-px bg-[var(--line-strong)] ${
+                  isPersian ? "md:block" : "sm:block"
+                }`}
               />
 
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-faint)]">
-                Product-focused Development
+              <span
+                className={`${
+                  isPersian
+                    ? "fa-meta"
+                    : "font-mono text-[11px] uppercase tracking-[0.14em]"
+                } text-[var(--ink-faint)]`}
+              >
+                {copy.metadata.development}
               </span>
 
               <span
                 aria-hidden="true"
-                className="hidden h-3 w-px bg-[var(--line-strong)] sm:block"
+                className={`hidden h-3 w-px bg-[var(--line-strong)] ${
+                  isPersian ? "md:block" : "sm:block"
+                }`}
               />
 
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent-strong)]">
-                Open to opportunities
+              <span
+                className={`${
+                  isPersian
+                    ? "fa-meta fa-meta-medium"
+                    : "font-mono text-[11px] uppercase tracking-[0.14em]"
+                } text-[var(--accent-strong)]`}
+              >
+                {copy.metadata.availability}
               </span>
             </div>
           </div>
