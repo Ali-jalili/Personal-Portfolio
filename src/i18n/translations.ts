@@ -71,48 +71,57 @@ export const translations = {
       availability: "Open to Opportunities",
     },
     howIWork: {
-      label: "Engineering Process",
+      label: "How I Work",
       sectionNumber: "04",
-      headingStart: "Building through",
-      headingEmphasis: "problem solving.",
+      headingStart: "From understanding",
+      headingEmphasis: "to verification.",
       introduction:
-        "My approach starts with understanding the problem, choosing a suitable solution, and considering the impact of each decision.",
+        "My process starts with understanding what needs to be solved. I work through the implementation, learn what I need along the way, and review the result against its intended behavior.",
       steps: [
         {
           number: "01",
-          title: "Explore",
+          title: "Understand",
           description:
-            "Understand the requirements, think through the user flow, and identify the data and technical needs before writing code.",
+            "Understand the feature's purpose, the user flow, the data it involves, and the constraints before choosing an implementation approach.",
         },
         {
           number: "02",
           title: "Build",
           description:
-            "Build with reusable components, clear responsibilities, and a maintainable structure that is easy to change.",
+            "Implement the solution, work through unfamiliar parts when they arise, and keep the code and data flow understandable.",
         },
         {
           number: "03",
-          title: "Improve",
+          title: "Verify & Refine",
           description:
-            "Review technical decisions, reduce unnecessary complexity, and improve both the user experience and code quality.",
+            "Write and run tests for the feature, check its behavior in practice, investigate issues, and review the implementation for unnecessary complexity and maintainability.",
         },
       ],
-      sequence: "Explore → Build → Improve",
+      sequence: "Understand → Build → Verify & Refine",
     },
     currently: {
       label: "Currently",
       sectionNumber: "05",
-      headingStart: "Exploring the",
-      headingEmphasis: "next challenges.",
+      headingStart: "Building on my",
+      headingEmphasis: "experience.",
       introduction:
-        "I'm developing my skills in modern frontend development, exploring application architecture, and taking on more complex engineering challenges.",
+        "My independent projects have shaped how I approach frontend development and continue to inform how I grow as an engineer.",
       focus: {
-        building: { label: "Building", description: "Real-world Applications" },
-        exploring: {
-          label: "Exploring",
-          description: "Application Architecture",
+        building: {
+          label: "01 — Engineering Growth",
+          description:
+            "Continuing to improve how I analyze problems, investigate issues, and evaluate technical approaches.",
         },
-        goal: { label: "Goal", description: "Open to opportunities" },
+        exploring: {
+          label: "02 — Team Collaboration",
+          description:
+            "Preparing to work with shared codebases, code reviews, and collaborative development workflows.",
+        },
+        goal: {
+          label: "03 — Career Opportunities",
+          description:
+            "Pursuing frontend opportunities where I can contribute and grow as part of an engineering team.",
+        },
       },
     },
     resume: {
@@ -185,7 +194,7 @@ export const translations = {
       headingStart: "Things I've",
       headingEmphasis: "built.",
       description:
-        "Real applications built while learning, exploring ideas, and solving problems.",
+        "Web applications built to solve real problems.",
       countUnit: "projects",
       architectureDetails: "Architecture & Details",
       production: "Production",
@@ -273,53 +282,56 @@ export const translations = {
       availability: "آمادهٔ همکاری",
     },
     howIWork: {
-      label: "فرایند مهندسی",
+      label: "روش کار من",
       sectionNumber: "۰۴",
-      headingStart: "ساختن با",
-      headingEmphasis: "حل مسئله",
+      headingStart: "از شناخت مسئله",
+      headingEmphasis: "تا ارزیابی نتیجه.",
       introduction:
-        "رویکردم با درک مسئله آغاز می‌شود؛ راه‌حلی مناسب انتخاب می‌کنم و تأثیر هر تصمیم را در نظر می‌گیرم.",
+        "کارم را با درک مسئله و چیزی که باید حل شود آغاز می‌کنم. راه‌حل را پیش می‌برم، در طول کار هرچه لازم باشد یاد می‌گیرم و نتیجه را با رفتار مورد انتظار مقایسه می‌کنم.",
       steps: [
         {
           number: "۰۱",
-          title: "بررسی",
+          title: "شناخت مسئله",
           description:
-            "پیش از نوشتن کد، نیازمندی‌ها را می‌فهمم، مسیر کاربر را بررسی می‌کنم و نیازهای داده‌ای و فنی را مشخص می‌کنم.",
+            "هدف قابلیت، مسیر کاربر، داده‌های درگیر و محدودیت‌ها را پیش از انتخاب روش پیاده‌سازی مشخص می‌کنم.",
         },
         {
           number: "۰۲",
-          title: "ساخت",
+          title: "پیاده‌سازی",
           description:
-            "با کامپوننت‌های قابل‌استفادهٔ مجدد، مسئولیت‌های روشن و ساختاری نگه‌داری‌پذیر می‌سازم که تغییر آن آسان باشد.",
+            "راه‌حل را پیاده‌سازی می‌کنم، در مواجهه با بخش‌های ناآشنا آن‌ها را بررسی و یاد می‌گیرم و سعی می‌کنم کد و جریان داده قابل‌فهم باقی بمانند.",
         },
         {
           number: "۰۳",
-          title: "بهبود",
+          title: "آزمایش و بازبینی",
           description:
-            "تصمیم‌های فنی را بازبینی می‌کنم، پیچیدگی‌های غیرضروری را کاهش می‌دهم و تجربهٔ کاربری و کیفیت کد را بهتر می‌کنم.",
+            "قابلیت را با نوشتن و اجرای تست‌ها و بررسی عملی برنامه ارزیابی می‌کنم، مشکلات را پیگیری می‌کنم و پیاده‌سازی را از نظر پیچیدگی غیرضروری و قابلیت نگه‌داری بازبینی می‌کنم.",
         },
       ],
-      sequence: "بررسی ← ساخت ← بهبود",
+      sequence: "شناخت مسئله ← پیاده‌سازی ← آزمایش و بازبینی",
     },
     currently: {
       label: "این روزها",
       sectionNumber: "۰۵",
-      headingStart: "در مسیرِ",
-      headingEmphasis: "چالش‌های تازه.",
+      headingStart: "ادامهٔ مسیر با تکیه بر",
+      headingEmphasis: "تجربه‌هایم.",
       introduction:
-        "مهارت‌هایم را در توسعهٔ فرانت‌اند مدرن تقویت می‌کنم، معماری اپلیکیشن را بررسی می‌کنم و سراغ چالش‌های مهندسی پیچیده‌تر می‌روم.",
+        "پروژه‌های مستقلم رویکردم به توسعهٔ فرانت‌اند را شکل داده‌اند و همچنان مبنای رشد من به‌عنوان یک مهندس هستند.",
       focus: {
         building: {
-          label: "در حال ساخت",
-          description: "اپلیکیشن‌های واقعی و کاربردی",
+          label: "۰۱ — رشد مهندسی",
+          description:
+            "توانایی تحلیل مسئله، بررسی مشکلات و ارزیابی راه‌حل‌های فنی را عمیق‌تر می‌کنم.",
         },
         exploring: {
-          label: "در حال بررسی",
-          description: "معماری اپلیکیشن",
+          label: "۰۲ — همکاری تیمی",
+          description:
+            "برای کار با کد مشترک، بازبینی کد و گردش‌کارهای تیمی آماده می‌شوم.",
         },
         goal: {
-          label: "هدف",
-          description: "آمادهٔ بررسی فرصت‌های همکاری",
+          label: "۰۳ — فرصت‌های شغلی",
+          description:
+            "برای فرصت‌های توسعهٔ فرانت‌اند اقدام می‌کنم تا در کنار یک تیم مهندسی مشارکت کنم و رشد کنم.",
         },
       },
     },
@@ -466,7 +478,7 @@ export const translations = {
             "ساخت Requestهای HTTP از نوع GET، HEAD، POST، PUT، PATCH و DELETE",
             "Environment فعال با جای‌گذاری {{variable}} در فیلدهای Request",
             "نقشهٔ Endpoint در Atlas با فعالیت اخیر، پوشش مستندات و خلأهای راه‌اندازی",
-            "پرکردن خودکار فرم Request بر پایهٔ دستور واردشده",
+            "با واردکردن دستور cURL، فیلدهای فرم Request به‌طور خودکار پر می‌شوند.",
             "بررسی پاسخ در مرورگر: وضعیت، Headerها، بدنه، مدت و اندازه",
           ],
         },
