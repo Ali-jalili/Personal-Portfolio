@@ -69,9 +69,6 @@ function About() {
               {copy.paragraphs[1]}
             </p>
 
-            <p className="mt-5 text-base leading-8 text-[var(--ink-muted)]">
-              {copy.paragraphs[2]}
-            </p>
           </div>
 
           {/* Bottom meta */}
