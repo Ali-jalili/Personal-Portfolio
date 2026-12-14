@@ -182,7 +182,7 @@ export const projects: Project[] = [
     title: "NexusOS",
 
     description:
-      "A multi-role agency-management SaaS where admins, clients, and developers collaborate on one dashboard — secured at the database layer with row-level security.",
+      "A SaaS platform that brings agency operations together through separate role-specific portals for admins, clients, and developers, with database-level access enforced by Row Level Security.",
 
     overview:
       "NexusOS is a SaaS platform for running an end-to-end agency operation: clients submit and manage project requests, admins approve, assign, and track them, and developers get a read-only view of their own work. Each role lives in its own portal, and access is enforced not just in the UI but in the database via Supabase row-level security, a server-injected custom JWT claim, and atomic Postgres functions — so the authorization model can't be bypassed from the client.",
