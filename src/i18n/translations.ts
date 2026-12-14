@@ -143,10 +143,10 @@ export const translations = {
     contact: {
       label: "Contact",
       sectionNumber: "07",
-      headingStart: "Open to building",
-      headingEmphasis: "something useful.",
+      headingStart: "Let's start",
+      headingEmphasis: "a conversation.",
       description:
-        "I'm open to opportunities where I can contribute my skills, learn through collaboration, and grow as a frontend developer.",
+        "If you have a frontend opportunity, would like to discuss one of my projects, or simply want to connect, feel free to reach out.",
       startConversation: "Start a conversation",
       location: "Based in Iran",
       availability: "Open to opportunities",
@@ -354,10 +354,10 @@ export const translations = {
     contact: {
       label: "ارتباط",
       sectionNumber: "۰۷",
-      headingStart: "آماده‌ام برای ساختِ",
-      headingEmphasis: "چیزی کاربردی.",
+      headingStart: "بیایید گفت‌وگو را",
+      headingEmphasis: "شروع کنیم.",
       description:
-        "آماده‌ام در فرصت‌های همکاری مهارت‌هایم را به کار بگیرم، با همکاری یاد بگیرم و به‌عنوان توسعه‌دهندهٔ فرانت‌اند رشد کنم.",
+        "اگر فرصت همکاری در حوزهٔ فرانت‌اند دارید، می‌خواهید دربارهٔ یکی از پروژه‌هایم صحبت کنیم یا صرفاً در ارتباط باشیم، خوشحال می‌شوم پیام بدهید.",
       startConversation: "شروع گفتگو",
       location: "ساکن ایران",
       availability: "آمادهٔ همکاری",
