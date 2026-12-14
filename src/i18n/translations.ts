@@ -33,12 +33,12 @@ export const translations = {
       ariaLabel: "Introduction",
       role: "Frontend Developer",
       availability: "Open to opportunities",
-      nameFirst: "Ali",
+      nameFirst: "I'm Ali",
       nameLast: "Jalili",
       nameFull: "Ali Jalili",
-      nameAccessible: "Ali Jalili — Frontend Developer",
+      nameAccessible: "I'm Ali Jalili.",
       description:
-        "I build modern web applications by turning ideas into real products, learning through hands-on projects, problem solving, and continuous improvement.",
+        "I build web applications, from user interfaces to application logic and the data that powers their features.",
       viewProjects: "View Projects",
       getInTouch: "Get in Touch",
       scroll: "Scroll",
@@ -50,13 +50,11 @@ export const translations = {
         email: "Email",
       },
       visual: {
-        personalNote: "Personal Note",
-        build: "Build",
-        withCuriosity: "with curiosity.",
-        note:
-          "I'm interested in understanding why things work the way they do, not just how to make them work.",
-        problemSolving: "Problem solving",
-        productThinking: "Product thinking",
+        eyebrow: "MY APPROACH",
+        headingStart: "Think it through.",
+        headingEnd: "Then build.",
+        description:
+          "I try to work through problems on my own before looking for answers. When I reach the limits of what I know, I learn what's missing, put it into practice, and review the result.",
       },
     },
     about: {
@@ -238,12 +236,12 @@ export const translations = {
       ariaLabel: "معرفی",
       role: "توسعه‌دهندهٔ فرانت‌اند",
       availability: "آمادهٔ همکاری",
-      nameFirst: "علی",
-      nameLast: "جلیلی",
+      nameFirst: "من علی",
+      nameLast: "جلیلی‌ام.",
       nameFull: "علی جلیلی",
-      nameAccessible: "علی جلیلی — توسعه‌دهندهٔ فرانت‌اند",
+      nameAccessible: "من علی جلیلی‌ام.",
       description:
-        "ایده‌ها را به اپلیکیشن‌های وب مدرن و کاربردی تبدیل می‌کنم. این مسیر را با ساخت پروژه‌های عملی، حل مسئله و یادگیری مداوم پیش می‌برم و پیوسته کیفیت کارم را بهتر می‌کنم.",
+        "اپلیکیشن‌های وب می‌سازم؛ از رابط کاربری و منطق برنامه گرفته تا داده‌هایی که قابلیت‌های آن را ممکن می‌کنند.",
       viewProjects: "مشاهدهٔ پروژه‌ها",
       getInTouch: "در تماس باشیم",
       scroll: "بیشتر ببینید",
@@ -255,13 +253,11 @@ export const translations = {
         email: "ایمیل",
       },
       visual: {
-        personalNote: "یادداشت شخصی",
-        build: "بساز",
-        withCuriosity: "با کنجکاوی",
-        note:
-          "برایم جالب است بدانم چرا چیزها به این شکل کار می‌کنند، نه فقط چطور می‌توان آن‌ها را به کار انداخت.",
-        problemSolving: "حل مسئله",
-        productThinking: "نگاه محصول‌محور",
+        eyebrow: "رویکرد من",
+        headingStart: "اول فکر می‌کنم،",
+        headingEnd: "بعد می‌سازم.",
+        description:
+          "سعی می‌کنم قبل از پیدا کردن پاسخ، خودم مسئله را بررسی و برای حل آن تلاش کنم. وقتی به محدودیت دانسته‌هایم می‌رسم، سعی می‌کنم آنچه را نمی‌دانم یاد بگیرم، در عمل به کار ببرم و نتیجه را ارزیابی کنم.",
       },
     },
     about: {

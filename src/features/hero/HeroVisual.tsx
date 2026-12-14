@@ -9,9 +9,7 @@ function HeroVisual() {
   const { language, direction } = useLanguage();
   const copy = translations[language].hero.visual;
   const isPersian = language === "fa";
-  const titleLines = isPersian
-    ? [copy.withCuriosity, copy.build]
-    : [copy.build, copy.withCuriosity];
+  const titleLines = [copy.headingStart, copy.headingEnd];
 
   return (
     <motion.div
@@ -112,17 +110,7 @@ function HeroVisual() {
         />
 
         {/* Header */}
-        <div className="relative flex items-center justify-between">
-          <span
-            className={`text-[10px] text-[var(--ink-faint)] ${
-              isPersian ? "fa-meta fa-meta-medium" : "font-mono uppercase tracking-[0.18em]"
-            }`}
-          >
-            <span dir={isPersian ? "rtl" : "ltr"}>
-              {translations[language].hero.nameFull}
-            </span>
-          </span>
-
+        <div className="relative flex items-center justify-end">
           <span
             className="
               font-mono
@@ -141,7 +129,7 @@ function HeroVisual() {
               isPersian ? "fa-eyebrow" : "font-mono uppercase tracking-[0.2em]"
             }`}
           >
-            {copy.personalNote}
+            {copy.eyebrow}
           </span>
 
           <h2
@@ -172,39 +160,10 @@ function HeroVisual() {
               isPersian ? "fa-hero-note" : ""
             }`}
           >
-            {copy.note}
+            {copy.description}
           </p>
         </div>
 
-        {/* Bottom mindset */}
-        <div className="absolute [inset-inline:1.75rem] [inset-block-end:1.75rem]">
-          <div className="h-px bg-[var(--line)]" />
-
-          <div
-            className="
-              mt-5
-              flex
-              items-center
-              justify-between
-            "
-          >
-            <span
-              className={`text-[9px] text-[var(--ink-faint)] ${
-                isPersian ? "fa-meta" : "font-mono uppercase tracking-[0.14em]"
-              }`}
-            >
-              {copy.problemSolving}
-            </span>
-
-            <span
-              className={`text-[9px] text-[var(--accent-strong)] ${
-                isPersian ? "fa-meta" : "font-mono uppercase tracking-[0.14em]"
-              }`}
-            >
-              {copy.productThinking}
-            </span>
-          </div>
-        </div>
       </motion.div>
     </motion.div>
   );
