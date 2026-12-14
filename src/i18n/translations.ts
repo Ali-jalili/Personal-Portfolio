@@ -132,6 +132,12 @@ export const translations = {
       availability: "Open to opportunities",
       role: "Frontend Developer",
     },
+    footer: {
+      copyrightMark: "©",
+      backToTop: "Back to top",
+      backToTopLabel: "Back to top",
+      technologyCredit: "Built with React · TypeScript",
+    },
     skills: {
       sectionLabel: "Skills",
       sectionNumber: "02",
@@ -322,6 +328,12 @@ export const translations = {
       location: "ساکن ایران",
       availability: "آمادهٔ همکاری",
       role: "توسعه‌دهندهٔ فرانت‌اند",
+    },
+    footer: {
+      copyrightMark: "©",
+      backToTop: "بازگشت به بالا",
+      backToTopLabel: "بازگشت به ابتدای صفحه",
+      technologyCredit: "ساخته‌شده با React · TypeScript",
     },
     skills: {
       sectionLabel: "مهارت‌ها",

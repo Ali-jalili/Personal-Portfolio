@@ -1,12 +1,17 @@
 /** @format */
 
 import { ArrowUp } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageProvider";
+import { translations } from "../i18n/translations";
 
 function Footer() {
   const year = new Date().getFullYear();
+  const { language, direction } = useLanguage();
+  const copy = translations[language].footer;
+  const isPersian = language === "fa";
 
   return (
-    <footer className="border-t border-[var(--line)] py-6">
+    <footer dir={direction} className="border-t border-[var(--line)] py-6">
       <div
         className="
           container
@@ -23,38 +28,36 @@ function Footer() {
         {/* ink-muted (not ink-faint) keeps 11px text above the 4.5:1
             WCAG contrast minimum on both light and dark surfaces. */}
         <p
-          className="
-            font-mono
-            text-[11px]
-            text-center
-            uppercase
-            tracking-[0.14em]
-            text-[var(--ink-muted)]
-          "
+          className={`text-center text-[var(--ink-muted)] ${
+            isPersian
+              ? "fa-meta"
+              : "font-mono text-[11px] uppercase tracking-[0.14em]"
+          }`}
         >
-          © {year} Ali Jalili
+          {copy.copyrightMark} <span dir="ltr">{year} Ali Jalili</span>
         </p>
 
         {/* Back to top — the page is long, this gives a quick way up. */}
         <a
           href="#hero"
-          aria-label="Back to top"
-          className="
+          aria-label={copy.backToTopLabel}
+          className={`
             group
             inline-flex
             items-center
             gap-1.5
-            font-mono
-            text-[11px]
-            uppercase
-            tracking-[0.14em]
             text-[var(--ink-muted)]
             transition-colors
             duration-200
             hover:text-[var(--accent-strong)]
-          "
+            ${
+              isPersian
+                ? "fa-meta fa-meta-medium"
+                : "font-mono text-[11px] uppercase tracking-[0.14em]"
+            }
+          `}
         >
-          Back to top
+          {copy.backToTop}
           <ArrowUp
             size={13}
             strokeWidth={1.6}
@@ -68,16 +71,13 @@ function Footer() {
         </a>
 
         <p
-          className="
-            font-mono
-            text-[11px]
-            text-center
-            uppercase
-            tracking-[0.14em]
-            text-[var(--ink-muted)]
-          "
+          className={`text-center text-[var(--ink-muted)] ${
+            isPersian
+              ? "fa-meta"
+              : "font-mono text-[11px] uppercase tracking-[0.14em]"
+          }`}
         >
-          Built with React · TypeScript
+          {copy.technologyCredit}
         </p>
       </div>
     </footer>
