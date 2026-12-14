@@ -129,15 +129,15 @@ export const translations = {
       sectionNumber: "06",
       cvLabel: "Curriculum Vitae",
       headingStart: "A closer look at my",
-      headingEmphasis: "work and capabilities.",
+      headingEmphasis: "background.",
       description:
-        "A summary of my projects, technical skills, and experience building modern web applications.",
+        "An overview of my frontend projects, technical skills, and approach to building web applications.",
       viewCv: "View CV",
       downloadPdf: "Download PDF",
       metadata: {
-        projects: "Real-world Projects",
-        development: "Product-focused Development",
-        availability: "Open to opportunities",
+        projects: "Independent Projects",
+        development: "Technical Skills",
+        availability: "Education",
       },
     },
     contact: {
@@ -299,13 +299,13 @@ export const translations = {
           number: "۰۲",
           title: "پیاده‌سازی",
           description:
-            "راه‌حل را پیاده‌سازی می‌کنم، در مواجهه با بخش‌های ناآشنا آن‌ها را بررسی و یاد می‌گیرم و سعی می‌کنم کد و جریان داده قابل‌فهم باقی بمانند.",
+            "راه‌حل را پیاده‌سازی می‌کنم، بخش‌های ناآشنا را در طول کار بررسی می‌کنم و دانش لازم را به دست می‌آورم. در این مسیر سعی می‌کنم کد و جریان داده قابل‌فهم باقی بمانند.",
         },
         {
           number: "۰۳",
           title: "آزمایش و بازبینی",
           description:
-            "قابلیت را با نوشتن و اجرای تست‌ها و بررسی عملی برنامه ارزیابی می‌کنم، مشکلات را پیگیری می‌کنم و پیاده‌سازی را از نظر پیچیدگی غیرضروری و قابلیت نگه‌داری بازبینی می‌کنم.",
+            "قابلیت را با نوشتن و اجرای تست‌ها و بررسی عملی برنامه ارزیابی می‌کنم، مشکلات را پیگیری می‌کنم و پیاده‌سازی را از نظر پیچیدگی‌های غیرضروری و امکان نگه‌داری آسان‌تر بازبینی می‌کنم.",
         },
       ],
       sequence: "شناخت مسئله ← پیاده‌سازی ← آزمایش و بازبینی",
@@ -331,7 +331,7 @@ export const translations = {
         goal: {
           label: "۰۳ — فرصت‌های شغلی",
           description:
-            "برای فرصت‌های توسعهٔ فرانت‌اند اقدام می‌کنم تا در کنار یک تیم مهندسی مشارکت کنم و رشد کنم.",
+            "برای موقعیت‌های شغلی فرانت‌اند اقدام می‌کنم تا در کنار یک تیم مهندسی مشارکت کنم و رشد کنم.",
         },
       },
     },
@@ -339,16 +339,16 @@ export const translations = {
       label: "رزومه",
       sectionNumber: "۰۶",
       cvLabel: "سوابق و توانمندی‌ها",
-      headingStart: "نگاهی نزدیک‌تر به",
-      headingEmphasis: "کارها و توانمندی‌هایم.",
+      headingStart: "نگاهی دقیق‌تر به",
+      headingEmphasis: "پیشینهٔ حرفه‌ای‌ام.",
       description:
-        "این رزومه خلاصه‌ای از پروژه‌ها، مهارت‌های فنی و تجربه‌ای است که از ساخت اپلیکیشن‌های وب مدرن به دست آورده‌ام.",
+        "مروری بر پروژه‌های فرانت‌اند، مهارت‌های فنی و رویکردم در ساخت اپلیکیشن‌های وب.",
       viewCv: "مشاهدهٔ رزومه",
       downloadPdf: "دریافت فایل PDF",
       metadata: {
-        projects: "پروژه‌های واقعی",
-        development: "توسعه با نگاه محصول‌محور",
-        availability: "آمادهٔ همکاری",
+        projects: "پروژه‌های مستقل",
+        development: "مهارت‌های فنی",
+        availability: "تحصیلات",
       },
     },
     contact: {
