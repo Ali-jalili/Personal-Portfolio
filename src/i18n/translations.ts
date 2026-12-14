@@ -59,6 +59,35 @@ export const translations = {
       focus: "Focused on frontend development",
       availability: "Open to frontend opportunities",
     },
+    howIWork: {
+      label: "Engineering Process",
+      sectionNumber: "04",
+      headingStart: "Building through",
+      headingEmphasis: "problem solving.",
+      introduction:
+        "My approach starts with understanding the problem, choosing a suitable solution, and considering the impact of each decision.",
+      steps: [
+        {
+          number: "01",
+          title: "Explore",
+          description:
+            "Understand the requirements, think through the user flow, and identify the data and technical needs before writing code.",
+        },
+        {
+          number: "02",
+          title: "Build",
+          description:
+            "Build with reusable components, clear responsibilities, and a maintainable structure that is easy to change.",
+        },
+        {
+          number: "03",
+          title: "Improve",
+          description:
+            "Review technical decisions, reduce unnecessary complexity, and improve both the user experience and code quality.",
+        },
+      ],
+      sequence: "Explore → Build → Improve",
+    },
     skills: {
       sectionLabel: "Skills",
       sectionNumber: "02",
@@ -170,6 +199,35 @@ export const translations = {
       location: "ساکن ایران",
       focus: "با تمرکز بر توسعهٔ فرانت‌اند",
       availability: "آمادهٔ همکاری در حوزهٔ فرانت‌اند",
+    },
+    howIWork: {
+      label: "فرایند مهندسی",
+      sectionNumber: "۰۴",
+      headingStart: "ساختن با",
+      headingEmphasis: "حل مسئله",
+      introduction:
+        "رویکردم با درک مسئله آغاز می‌شود؛ راه‌حلی مناسب انتخاب می‌کنم و تأثیر هر تصمیم را در نظر می‌گیرم.",
+      steps: [
+        {
+          number: "۰۱",
+          title: "بررسی",
+          description:
+            "پیش از نوشتن کد، نیازمندی‌ها را می‌فهمم، مسیر کاربر را بررسی می‌کنم و نیازهای داده‌ای و فنی را مشخص می‌کنم.",
+        },
+        {
+          number: "۰۲",
+          title: "ساخت",
+          description:
+            "با کامپوننت‌های قابل‌استفادهٔ مجدد، مسئولیت‌های روشن و ساختاری نگه‌داری‌پذیر می‌سازم که تغییر آن آسان باشد.",
+        },
+        {
+          number: "۰۳",
+          title: "بهبود",
+          description:
+            "تصمیم‌های فنی را بازبینی می‌کنم، پیچیدگی‌های غیرضروری را کاهش می‌دهم و تجربهٔ کاربری و کیفیت کد را بهتر می‌کنم.",
+        },
+      ],
+      sequence: "بررسی ← ساخت ← بهبود",
     },
     skills: {
       sectionLabel: "مهارت‌ها",

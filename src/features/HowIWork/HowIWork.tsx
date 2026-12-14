@@ -2,58 +2,46 @@
 
 import { type CSSProperties } from "react";
 import { useRevealOnView } from "../../hooks/useRevealOnView";
-
-const steps = [
-  {
-    number: "01",
-    title: "Explore",
-    description:
-      "Understand the requirements, think through the user flow, and identify the data and technical needs before writing code.",
-  },
-  {
-    number: "02",
-    title: "Build",
-    description:
-      "Build with reusable components, clear responsibilities, and a maintainable structure that is easy to change.",
-  },
-  {
-    number: "03",
-    title: "Improve",
-    description:
-      "Review technical decisions, reduce unnecessary complexity, and improve both the user experience and code quality.",
-  },
-];
+import { useLanguage } from "../../i18n/LanguageProvider";
+import { translations } from "../../i18n/translations";
 
 function HowIWork() {
   const revealRef = useRevealOnView(0.25);
   const stepRevealRef = useRevealOnView(0.35);
+  const { language, direction } = useLanguage();
+  const copy = translations[language].howIWork;
+  const isPersian = language === "fa";
 
   return (
-    <section id="how-i-work" className="section-tight relative overflow-hidden">
+    <section
+      id="how-i-work"
+      dir={direction}
+      className="section-tight relative overflow-hidden"
+    >
       <div className="container">
         <div ref={revealRef}>
           {/* Header */}
           <div className="flex items-center justify-between border-t border-[var(--line)] pt-7">
             <span
-              className="
-                font-mono
-                text-[15px]
-                uppercase
-                tracking-[0.18em]
-                text-[var(--ink-faint)]
-              "
+              className={`${
+                isPersian ? "text-[var(--ink-muted)]" : "text-[var(--ink-faint)]"
+              } ${
+                isPersian
+                  ? "fa-section-label"
+                  : "font-mono text-[15px] uppercase tracking-[0.18em]"
+              }`}
             >
-              Engineering Process
+              {copy.label}
             </span>
 
             <span
-              className="
-                font-mono
-                text-[15px]
-                text-[var(--ink-faint)]
-              "
+              className={`${
+                isPersian ? "fa-meta fa-meta-medium" : "font-mono text-[15px]"
+              } ${
+                isPersian ? "text-[var(--ink-muted)]" : "text-[var(--ink-faint)]"
+              }`}
             >
-              04
+              {copy.sectionNumber}
             </span>
           </div>
 
@@ -67,39 +55,30 @@ function HowIWork() {
               lg:items-end
             "
           >
-            <h2
-              className="
-                text-heading
-                text-[var(--ink)]
-              "
-            >
-              Building through{" "}
+            <h2 className="text-heading text-start text-[var(--ink)]">
+              {copy.headingStart}{" "}
               <span
-                className="
-                  serif-italic
-                  text-[var(--accent-strong)]
-                "
+                className={`text-[var(--accent-strong)] ${
+                  isPersian ? "" : "serif-italic"
+                }`}
               >
-                problem solving.
+                {copy.headingEmphasis}
               </span>
             </h2>
 
             <p
-              className="
-                max-w-xl
-                text-[15px]
-                leading-7
-                text-[var(--ink-muted)]
-                lg:justify-self-end
-              "
+              className={`max-w-xl text-start text-[var(--ink-muted)] lg:justify-self-end ${
+                isPersian ? "text-lede" : "text-[15px] leading-7"
+              }`}
             >
-              My approach starts with understanding the problem, choosing a
-              suitable solution, and considering the impact of each decision.
+              {copy.introduction}
             </p>
           </div>
 
           {/* Process */}
-          <div className="relative mt-16">
+          <div
+            className={`relative ${isPersian ? "mt-12 lg:mt-14" : "mt-16"}`}
+          >
             {/* Desktop Line */}
             <div
               aria-hidden="true"
@@ -117,15 +96,15 @@ function HowIWork() {
             />
 
             <div
-              className="
+              className={`
                 grid
-                gap-10
+                ${isPersian ? "gap-8" : "gap-10"}
                 md:grid-cols-2
                 lg:grid-cols-3
                 md:gap-8
-              "
+              `}
             >
-              {steps.map((step, index) => (
+              {copy.steps.map((step, index) => (
                 <article
                   key={step.number}
                   ref={stepRevealRef}
@@ -145,7 +124,7 @@ function HowIWork() {
                     "
                   >
                     <span
-                      className="
+                      className={`
                         grid
                         h-8
                         w-8
@@ -155,19 +134,22 @@ function HowIWork() {
                         border
                         border-[var(--line-strong)]
                         bg-[var(--surface)]
-                        font-mono
-                        text-[9px]
                         text-[var(--accent-strong)]
                         transition-all
                         duration-300
                         group-hover:border-[var(--accent)]
                         group-hover:text-[var(--accent)]
-                      "
+                        ${
+                          isPersian
+                            ? "fa-meta fa-meta-medium"
+                            : "font-mono text-[9px]"
+                        }
+                      `}
                     >
                       {step.number}
                     </span>
 
-                    {index < steps.length - 1 && (
+                    {index < copy.steps.length - 1 && (
                       <span
                         aria-hidden="true"
                         className="
@@ -181,29 +163,34 @@ function HowIWork() {
                   </div>
 
                   {/* Content */}
-                  <div className="mt-7 max-w-sm">
+                  <div className={`${isPersian ? "mt-6" : "mt-7"} max-w-sm`}>
                     <h3
-                      className="
+                      className={`
                         font-display
                         text-[24px]
                         font-medium
-                        tracking-[-0.04em]
                         text-[var(--ink)]
+                        text-start
                         transition-colors
                         duration-300
                         group-hover:text-[var(--accent-strong)]
-                      "
+                        ${
+                          isPersian
+                            ? "fa-card-title fa-card-title-strong"
+                            : "text-[24px] font-medium tracking-[-0.04em]"
+                        }
+                      `}
                     >
                       {step.title}
                     </h3>
 
                     <p
-                      className="
+                      className={`
                         mt-3
-                        text-[14px]
-                        leading-7
-                        text-[var(--ink-faint)]
-                      "
+                        text-start
+                        ${isPersian ? "text-[var(--ink-muted)]" : "text-[var(--ink-faint)]"}
+                        ${isPersian ? "text-sm" : "text-[14px] leading-7"}
+                      `}
                     >
                       {step.description}
                     </p>
@@ -214,17 +201,19 @@ function HowIWork() {
           </div>
 
           {/* Bottom */}
-          <div className="mt-14 border-t border-[var(--line)] pt-5">
+          <div
+            className={`${isPersian ? "mt-12" : "mt-14"} border-t border-[var(--line)] pt-5`}
+          >
             <p
-              className="
-                font-mono
-                text-[11px]
-                uppercase
-                tracking-[0.14em]
-                text-[var(--ink-faint)]
-              "
+              className={`text-start ${
+                isPersian ? "text-[var(--ink-muted)]" : "text-[var(--ink-faint)]"
+              } ${
+                isPersian
+                  ? "fa-meta"
+                  : "font-mono text-[11px] uppercase tracking-[0.14em]"
+              }`}
             >
-              Explore → Build → Improve
+              {copy.sequence}
             </p>
           </div>
         </div>
