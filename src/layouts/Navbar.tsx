@@ -23,7 +23,7 @@ const sectionIds = navItems.map((item) => item.href.slice(1));
 const ease = [0.23, 1, 0.32, 1] as const;
 
 function Navbar() {
-  const { language } = useLanguage();
+  const { language, setLanguage } = useLanguage();
   const copy = translations[language];
   const [isOpen, setIsOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -35,6 +35,42 @@ function Navbar() {
     setActiveSection(href.slice(1));
     closeMenu();
   };
+
+  const renderLanguageSwitcher = (compact = false) => (
+    <div
+      role="group"
+      aria-label={copy.nav.languageSelection}
+      dir="ltr"
+      className="inline-flex shrink-0 items-center rounded-full border border-[var(--line)] bg-[var(--surface)] p-0.5"
+    >
+      <button
+        type="button"
+        aria-label={copy.nav.englishLanguage}
+        aria-pressed={language === "en"}
+        onClick={() => setLanguage("en")}
+        className={`${compact ? "h-7 min-w-7 px-1.5 text-[10px]" : "h-8 min-w-8 px-2 text-[11px]"} rounded-full font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--surface)] ${
+          language === "en"
+            ? "bg-[var(--accent-soft)] text-[var(--accent-strong)]"
+            : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+        }`}
+      >
+        EN
+      </button>
+      <button
+        type="button"
+        aria-label={copy.nav.persianLanguage}
+        aria-pressed={language === "fa"}
+        onClick={() => setLanguage("fa")}
+        className={`${compact ? "h-7 min-w-7 px-1.5 text-[10px]" : "h-8 min-w-8 px-2 text-[11px]"} rounded-full font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--surface)] ${
+          language === "fa"
+            ? "bg-[var(--accent-soft)] text-[var(--accent-strong)]"
+            : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+        }`}
+      >
+        FA
+      </button>
+    </div>
+  );
 
   // Close the mobile menu when Escape is pressed. The keydown listener is
   // only attached while the menu is open and is cleaned up on close/unmount,
@@ -166,6 +202,7 @@ function Navbar() {
 
           <div className="hidden items-center gap-3 md:flex">
             <ThemeToggle />
+            {renderLanguageSwitcher()}
 
             <a
               href="#contact"
@@ -194,8 +231,9 @@ function Navbar() {
 
           {/* Mobile Controls */}
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-1.5 md:hidden">
             <ThemeToggle />
+            {renderLanguageSwitcher(true)}
 
             <button
               type="button"

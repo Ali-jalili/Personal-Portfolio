@@ -11,6 +11,9 @@ export const translations = {
       contact: "Let's Talk",
       openMenu: "Open menu",
       closeMenu: "Close menu",
+      languageSelection: "Language selection",
+      englishLanguage: "English",
+      persianLanguage: "Persian",
     },
     theme: {
       toggle: "Toggle theme",
@@ -202,6 +205,9 @@ export const translations = {
       contact: "تماس با من",
       openMenu: "بازکردن منو",
       closeMenu: "بستن منو",
+      languageSelection: "انتخاب زبان",
+      englishLanguage: "انگلیسی",
+      persianLanguage: "فارسی",
     },
     theme: {
       toggle: "تغییر پوسته",

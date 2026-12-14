@@ -65,7 +65,7 @@ function HeroVisual() {
           reduceMotion
             ? undefined
             : {
-                duration: 7,
+                duration: 5,
                 repeat: Infinity,
                 ease: "easeInOut",
               }
