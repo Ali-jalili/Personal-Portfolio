@@ -64,6 +64,7 @@ export const translations = {
       headingEmphasis: "the code.",
       paragraphs: [
         "To me, frontend development is more than building interfaces. Each feature should serve a clear purpose, behave as expected, and work well with the rest of the application.",
+        "What I find most engaging is solving problems—tracing how parts of an application depend on one another, how data moves between them, and how the underlying logic shapes a feature’s behavior.",
         "I also consider the long-term effects of implementation decisions. I want the code behind each feature to remain understandable and reliable, and to be maintainable as the application grows.",
       ],
       location: "Based in Iran",
@@ -281,6 +282,7 @@ export const translations = {
       headingEmphasis: "کد است.",
       paragraphs: [
         "از نظر من، توسعهٔ فرانت‌اند فراتر از ساخت رابط کاربری است. هر قابلیت باید هدف مشخصی داشته باشد، درست عمل کند و با سایر بخش‌های برنامه هماهنگ باشد.",
+        "برای من جذاب‌ترین بخش توسعه، پیدا کردن راه‌حل برای مسئله‌هاست؛ اینکه بفهمم بخش‌های مختلف یک برنامه چطور به هم وابسته‌اند، داده‌ها چطور جریان پیدا می‌کنند و چه منطقی باعث می‌شود یک قابلیت درست کار کند.",
         "همچنین پیامدهای بلندمدت تصمیم‌های پیاده‌سازی را در نظر می‌گیرم. می‌خواهم کد هر قابلیت با رشد برنامه همچنان قابل‌فهم و قابل‌اعتماد بماند و نگه‌داری آن دشوار نشود.",
       ],
       location: "ساکن ایران",
