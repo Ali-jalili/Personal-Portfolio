@@ -5,13 +5,13 @@ export const translations = {
     seo: {
       title: "Ali Jalili — Frontend Developer",
       description:
-        "Ali Jalili is a Frontend Developer building modern web applications with React and TypeScript, focused on problem-solving, product thinking, and maintainable code.",
+        "Ali Jalili is a frontend developer. Explore his independent projects, technical skills, and experience building web applications.",
       ogTitle: "Ali Jalili — Frontend Developer",
       ogDescription:
-        "I build modern web applications by turning ideas into real products.",
+        "The portfolio of Ali Jalili, featuring independent projects, technical skills, and frontend development experience.",
       twitterTitle: "Ali Jalili — Frontend Developer",
       twitterDescription:
-        "I build modern web applications by turning ideas into real products.",
+        "The portfolio of Ali Jalili, featuring independent projects, technical skills, and frontend development experience.",
     },
     nav: {
       about: "About",
@@ -222,13 +222,13 @@ export const translations = {
     seo: {
       title: "علی جلیلی — توسعه‌دهندهٔ فرانت‌اند",
       description:
-        "علی جلیلی، توسعه‌دهندهٔ فرانت‌اند؛ سازندهٔ اپلیکیشن‌های وب مدرن با React و TypeScript، با تمرکز بر حل مسئله، نگاه محصول‌محور و کدنویسی نگه‌داری‌پذیر.",
+        "علی جلیلی، توسعه‌دهندهٔ فرانت‌اند؛ در این وب‌سایت می‌توانید پروژه‌های مستقل، مهارت‌های فنی و تجربه‌های من در ساخت اپلیکیشن‌های وب را ببینید.",
       ogTitle: "علی جلیلی — توسعه‌دهندهٔ فرانت‌اند",
       ogDescription:
-        "ایده‌ها را به محصولاتی واقعی تبدیل می‌کنم و اپلیکیشن‌های وب مدرن می‌سازم.",
+        "پورتفولیوی علی جلیلی؛ مجموعه‌ای از پروژه‌های مستقل، مهارت‌های فنی و تجربه در توسعهٔ فرانت‌اند.",
       twitterTitle: "علی جلیلی — توسعه‌دهندهٔ فرانت‌اند",
       twitterDescription:
-        "ایده‌ها را به محصولاتی واقعی تبدیل می‌کنم و اپلیکیشن‌های وب مدرن می‌سازم.",
+        "پورتفولیوی علی جلیلی؛ مجموعه‌ای از پروژه‌های مستقل، مهارت‌های فنی و تجربه در توسعهٔ فرانت‌اند.",
     },
     nav: {
       about: "دربارهٔ من",

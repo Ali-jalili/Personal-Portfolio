@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { projects } from "../../data/projects";
-import { useLanguage } from "../../i18n/LanguageProvider";
+import { useLanguage } from "../../i18n/LanguageContext";
 import { translations } from "../../i18n/translations";
 import type { Project } from "../../types/project";
 import ProjectModal from "./ProjectModal";

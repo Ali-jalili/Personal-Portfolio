@@ -8,7 +8,7 @@ import { Menu, X } from "lucide-react";
 
 import ThemeToggle from "../components/ThemeToggle";
 import { useActiveSection } from "../hooks/useActiveSection";
-import { useLanguage } from "../i18n/LanguageProvider";
+import { useLanguage } from "../i18n/LanguageContext";
 import { translations } from "../i18n/translations";
 
 const navItems = [

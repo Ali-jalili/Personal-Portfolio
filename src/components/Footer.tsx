@@ -1,7 +1,7 @@
 /** @format */
 
 import { ArrowUp } from "lucide-react";
-import { useLanguage } from "../i18n/LanguageProvider";
+import { useLanguage } from "../i18n/LanguageContext";
 import { translations } from "../i18n/translations";
 
 function Footer() {

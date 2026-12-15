@@ -1,7 +1,7 @@
 /** @format */
 
 import { motion, useReducedMotion } from "framer-motion";
-import { useLanguage } from "../../i18n/LanguageProvider";
+import { useLanguage } from "../../i18n/LanguageContext";
 import { translations } from "../../i18n/translations";
 
 function HeroVisual() {

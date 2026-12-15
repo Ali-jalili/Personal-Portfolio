@@ -1,28 +1,18 @@
 /** @format */
 
 import {
-  createContext,
-  useContext,
   useLayoutEffect,
   useMemo,
   useState,
   type PropsWithChildren,
 } from "react";
+import {
+  LANGUAGE_STORAGE_KEY,
+  LanguageContext,
+  type Language,
+  type TextDirection,
+} from "./LanguageContext";
 import { translations } from "./translations";
-
-export type Language = "en" | "fa";
-export type TextDirection = "ltr" | "rtl";
-
-type LanguageContextValue = {
-  language: Language;
-  direction: TextDirection;
-  setLanguage: (language: Language) => void;
-  toggleLanguage: () => void;
-};
-
-export const LANGUAGE_STORAGE_KEY = "personal-portfolio-language";
-
-const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 function getInitialLanguage(): Language {
   try {
@@ -79,14 +69,4 @@ export function LanguageProvider({ children }: PropsWithChildren) {
   return (
     <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
   );
-}
-
-export function useLanguage() {
-  const context = useContext(LanguageContext);
-
-  if (!context) {
-    throw new Error("useLanguage must be used within a LanguageProvider.");
-  }
-
-  return context;
 }

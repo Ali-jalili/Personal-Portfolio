@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import type { Project } from "../../types/project";
 import { useEffect } from "react";
-import { useLanguage } from "../../i18n/LanguageProvider";
+import { useLanguage } from "../../i18n/LanguageContext";
 import { translations } from "../../i18n/translations";
 
 interface ProjectModalProps {

@@ -4,10 +4,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.tsx";
-import {
-  LANGUAGE_STORAGE_KEY,
-  LanguageProvider,
-} from "./i18n/LanguageProvider";
+import { LANGUAGE_STORAGE_KEY } from "./i18n/LanguageContext";
+import { LanguageProvider } from "./i18n/LanguageProvider";
 import vazirmatnFontUrl from "./assets/fonts/Vazirmatn-Variable.woff2?url";
 // Preload the faces used by the saved language, with Persian as the default.
 import bricolageFontUrl from "./assets/fonts/BricolageGrotesque-SemiBold.woff2?url";

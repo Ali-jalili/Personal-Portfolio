@@ -7,7 +7,7 @@ import HeroIntro from "./HeroIntro";
 import HeroActions from "./HeroActions";
 import HeroProof from "./HeroProof";
 import HeroVisual from "./HeroVisual";
-import { useLanguage } from "../../i18n/LanguageProvider";
+import { useLanguage } from "../../i18n/LanguageContext";
 import { translations } from "../../i18n/translations";
 
 const ease = [0.23, 1, 0.32, 1] as const;

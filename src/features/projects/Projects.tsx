@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-import { useLanguage } from "../../i18n/LanguageProvider";
+import { useLanguage } from "../../i18n/LanguageContext";
 import { translations } from "../../i18n/translations";
 import { projects } from "../../data/projects";
 import ProjectShowcase from "./ProjectShowcase";

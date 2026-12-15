@@ -2,7 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 import useTheme from "../hooks/useTheme";
-import { useLanguage } from "../i18n/LanguageProvider";
+import { useLanguage } from "../i18n/LanguageContext";
 import { translations } from "../i18n/translations";
 
 function ThemeToggle() {
