@@ -59,7 +59,7 @@ function HeroVisual() {
             </span>
           </h2>
 
-          <p className={`mt-5 max-w-[350px] text-[13px] leading-[1.8] text-[var(--ink-muted)] ${isPersian ? "fa-hero-note" : ""}`}>
+          <p className={`mt-5 w-full text-[13px] leading-[1.8] text-[var(--ink-muted)] ${isPersian ? "fa-hero-note" : ""}`}>
             {copy.description}
           </p>
         </div>
@@ -72,11 +72,11 @@ function HeroVisual() {
             <span className="font-mono text-[9px] text-[var(--accent-strong)]">03 / 03</span>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-3 gap-2">
             {focusAreas.map((area, index) => (
               <span
                 key={area}
-                className={`inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-[9px] font-medium text-[var(--ink-muted)] ${isPersian ? "fa-meta" : "font-mono tracking-[0.04em]"}`}
+                className={`flex min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--surface)] px-2 py-2 text-[9px] font-medium text-[var(--ink-muted)] ${isPersian ? "fa-meta" : "font-mono tracking-[0.02em]"}`}
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-strong)]" />
                 {area}
