@@ -9,9 +9,7 @@ function HeroVisual() {
   const { language, direction } = useLanguage();
   const copy = translations[language].hero.visual;
   const isPersian = language === "fa";
-  const focusAreas = isPersian
-    ? ["رابط کاربری", "منطق برنامه", "معماری"]
-    : ["INTERFACES", "APPLICATION LOGIC", "ARCHITECTURE"];
+  const focusAreas = copy.focusAreas;
 
   return (
     <motion.div
@@ -48,7 +46,7 @@ function HeroVisual() {
           <div className="mb-3 flex items-center gap-2">
             <span className="h-px w-7 bg-[var(--accent-strong)]" />
             <span className="font-mono text-[9px] tracking-[0.18em] text-[var(--ink-faint)]">
-              {isPersian ? "تمرکز من در مهندسی فرانت‌اند" : "FRONTEND ENGINEERING"}
+              {copy.sectionLabel}
             </span>
           </div>
 
@@ -69,7 +67,7 @@ function HeroVisual() {
         <div className="relative mt-6 border-t border-[var(--line)] pt-4">
           <div className="mb-3 flex items-center justify-between">
             <span className={`text-[9px] tracking-[0.16em] text-[var(--ink-faint)] ${isPersian ? "fa-eyebrow" : "font-mono uppercase"}`}>
-              {isPersian ? "سه بُعد مهندسی فرانت‌اند" : "THREE ENGINEERING LAYERS"}
+              {copy.focusLabel}
             </span>
             <span className="font-mono text-[9px] text-[var(--accent-strong)]">03 / 03</span>
           </div>
