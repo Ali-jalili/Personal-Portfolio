@@ -4,12 +4,61 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { translations } from "../../i18n/translations";
 
-function HeroVisual() {
+function HeroVisual({ variant = "desktop" }: { variant?: "mobile" | "desktop" }) {
   const reduceMotion = useReducedMotion();
   const { language, direction } = useLanguage();
   const copy = translations[language].hero.visual;
   const isPersian = language === "fa";
   const focusAreas = copy.focusAreas;
+
+  if (variant === "mobile") {
+    return (
+      <motion.div
+        dir={direction}
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, delay: 0.58, ease: [0.23, 1, 0.32, 1] }}
+        className="relative mt-8 w-full overflow-hidden rounded-[1.5rem] border border-[var(--line)] bg-[var(--surface)] p-5 shadow-[0_16px_44px_rgba(20,24,40,0.07)] lg:hidden"
+      >
+        <div aria-hidden="true" className="grid-bg pointer-events-none absolute inset-0 opacity-40" />
+        <div aria-hidden="true" className="pointer-events-none absolute -end-16 -top-20 h-48 w-48 rounded-full border border-[var(--accent)]/15" />
+        <div aria-hidden="true" className="pointer-events-none absolute -end-8 -top-12 h-32 w-32 rounded-full border border-dashed border-[var(--line-strong)]/60" />
+
+        <div className="relative flex items-center justify-between">
+          <span className={`text-[9px] tracking-[0.16em] text-[var(--ink-faint)] ${isPersian ? "fa-eyebrow" : "font-mono uppercase"}`}>{copy.eyebrow}</span>
+          <span className="font-mono text-[9px] text-[var(--ink-faint)]"><span dir="ltr">2026</span></span>
+        </div>
+
+        <div className="relative mt-5">
+          <div className="mb-2 flex items-center gap-2">
+            <span className="h-px w-6 bg-[var(--accent-strong)]" />
+            <span className="font-mono text-[8px] tracking-[0.14em] text-[var(--ink-faint)]">{copy.sectionLabel}</span>
+          </div>
+          <h2 className={`text-[var(--ink)] ${isPersian ? "leading-[1.35]" : "leading-[1.02] tracking-[-0.045em]"}`}>
+            <span className={`block ${isPersian ? "fa-card-title fa-card-title-light text-[var(--accent-strong)]" : "text-[1.9rem] font-semibold"}`}>{copy.headingStart}</span>
+            <span className={`mt-0.5 block ${isPersian ? "fa-card-title fa-card-title-strong" : "serif-italic text-[2rem] font-normal"}`}>{copy.headingEnd}</span>
+          </h2>
+          <p className={`mt-4 w-full text-[13px] leading-[1.9] text-[var(--ink-muted)] ${isPersian ? "fa-hero-note" : ""}`}>{copy.description}</p>
+        </div>
+
+        <div className="relative mt-5 border-t border-[var(--line)] pt-4">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <span className={`text-[9px] tracking-[0.14em] text-[var(--ink-faint)] ${isPersian ? "fa-eyebrow" : "font-mono uppercase"}`}>{copy.focusLabel}</span>
+            <span className="font-mono text-[9px] text-[var(--accent-strong)]">03 / 03</span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {focusAreas.map((area) => (
+              <span key={area} className={`inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-2 text-[9px] font-medium text-[var(--ink-muted)] ${isPersian ? "fa-meta" : "font-mono tracking-[0.01em]"}`}>
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-strong)]" />
+                {area}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute bottom-0 end-6 h-1 w-14 rounded-t-full bg-[var(--accent-strong)]/70" />
+      </motion.div>
+    );
+  }
 
   return (
     <motion.div
