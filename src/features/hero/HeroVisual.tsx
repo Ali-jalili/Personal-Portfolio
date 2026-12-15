@@ -28,7 +28,7 @@ function HeroVisual() {
       <motion.div
         animate={reduceMotion ? undefined : { y: [0, -5, 0], rotate: [0, 0.18, 0] }}
         transition={reduceMotion ? undefined : { duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-        className="relative h-auto min-h-[430px] w-full max-w-[460px] overflow-hidden rounded-[2rem] border border-[var(--line)] bg-[var(--surface)] p-7 shadow-[0_30px_90px_rgba(20,24,40,0.10)]"
+        className="relative h-auto min-h-[430px] w-full max-w-[520px] overflow-hidden rounded-[2rem] border border-[var(--line)] bg-[var(--surface)] p-7 shadow-[0_30px_90px_rgba(20,24,40,0.10)]"
       >
         <div aria-hidden="true" className="grid-bg pointer-events-none absolute inset-0 opacity-45" />
         <div aria-hidden="true" className="pointer-events-none absolute -end-24 -top-28 h-72 w-72 rounded-full border border-[var(--accent)]/15" />
