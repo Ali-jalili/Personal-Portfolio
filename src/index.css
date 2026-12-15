@@ -886,3 +886,155 @@ html[lang="fa"] #skills .fa-skill-core-label {
   --reveal-duration: 0.65s;
   --reveal-y: 20px;
 }
+
+
+/* =========================================================
+   PERSIAN HERO — EDITORIAL TYPOGRAPHY
+   ========================================================= */
+
+html[lang="fa"] #hero {
+  padding-top: clamp(6.5rem, 11vw, 9rem) !important;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+html[lang="fa"] #hero .fa-hero-eyebrow-persian {
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.65rem;
+}
+
+html[lang="fa"] #hero .fa-hero-eyebrow-persian > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+html[lang="fa"] #hero .fa-hero-eyebrow-persian > span:nth-child(2) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding-inline: 0.15rem;
+  color: var(--ok);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+html[lang="fa"] #hero .fa-hero-name {
+  display: grid;
+  justify-items: start;
+  gap: 0.02em;
+  margin-top: clamp(1.35rem, 3vw, 2.2rem);
+  font-size: clamp(4.4rem, 8.4vw, 7.7rem);
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+html[lang="fa"] #hero .fa-hero-name-line {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  animation: fa-hero-line-in 0.85s var(--ease-out) both;
+}
+
+html[lang="fa"] #hero .fa-hero-name-first {
+  color: var(--ink);
+  font-weight: 800;
+  animation-delay: 80ms;
+}
+
+html[lang="fa"] #hero .fa-hero-name-second {
+  position: relative;
+  padding-inline-end: 0.08em;
+  color: var(--accent-strong);
+  font-weight: 700;
+  animation-delay: 180ms;
+}
+
+html[lang="fa"] #hero .fa-hero-description {
+  max-width: 39rem;
+  margin-top: clamp(1.5rem, 3vw, 2.1rem);
+  font-size: clamp(1.08rem, 1.55vw, 1.28rem);
+  font-weight: 400;
+  line-height: 2.05;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+html[lang="fa"] #hero .fa-hero-description::before {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 3px;
+  margin-bottom: 1rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-strong), transparent);
+}
+
+html[lang="fa"] #hero .fa-hero-description,
+html[lang="fa"] #hero .fa-hero-name {
+  text-align: start;
+}
+
+html[lang="fa"] #hero .fa-hero-name .char-reveal {
+  will-change: auto;
+}
+
+@keyframes fa-hero-line-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.18em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (min-width: 1024px) {
+  html[lang="fa"] #hero .fa-hero-name {
+    font-size: clamp(5.2rem, 7.2vw, 7.8rem);
+  }
+
+  html[lang="fa"] #hero .fa-hero-description {
+    max-width: 36rem;
+  }
+}
+
+@media (max-width: 640px) {
+  html[lang="fa"] #hero {
+    padding-top: 6rem !important;
+    padding-bottom: 2rem;
+  }
+
+  html[lang="fa"] #hero .fa-hero-name {
+    gap: 0.08em;
+    margin-top: 1.35rem;
+    font-size: clamp(3.55rem, 15vw, 4.7rem);
+    line-height: 1.24;
+  }
+
+  html[lang="fa"] #hero .fa-hero-description {
+    margin-top: 1.35rem;
+    font-size: 1.04rem;
+    line-height: 2;
+  }
+
+  html[lang="fa"] #hero .fa-hero-description::before {
+    margin-bottom: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[lang="fa"] #hero .fa-hero-name-line {
+    animation: none;
+  }
+}
