@@ -29,7 +29,7 @@ function HeroIntro() {
           duration: 0.7,
           ease,
         }}
-        className="flex flex-wrap items-center gap-x-4 gap-y-2"
+        className={`fa-hero-eyebrow flex flex-wrap items-center gap-x-4 gap-y-2 ${isPersian ? "fa-hero-eyebrow-persian" : ""}`}
       >
         <span
           className={`text-xs text-[var(--ink-faint)] ${
@@ -66,13 +66,13 @@ function HeroIntro() {
       {/* Name */}
       <h1
         aria-label={copy.nameAccessible}
-        className="hero-name mt-4 text-mega text-[var(--ink)]"
+        className={`hero-name mt-4 text-mega text-[var(--ink)] ${isPersian ? "fa-hero-name" : ""}`}
       >
-        <span aria-hidden="true" className="block" dir={isPersian ? "rtl" : "ltr"}>
+        <span aria-hidden="true" className={`fa-hero-name-line block ${isPersian ? "fa-hero-name-first" : ""}`} dir={isPersian ? "rtl" : "ltr"}>
           <CharReveal text={copy.nameFirst} />
         </span>
 
-        <span aria-hidden="true" className="block" dir={isPersian ? "rtl" : "ltr"}>
+        <span aria-hidden="true" className={`fa-hero-name-line block ${isPersian ? "fa-hero-name-second" : ""}`} dir={isPersian ? "rtl" : "ltr"}>
           <CharReveal text={copy.nameLast} italic={!isPersian} />
 
           {!isPersian && (
@@ -83,7 +83,7 @@ function HeroIntro() {
 
       {/* Description */}
       <p
-        className={`mt-6 block max-w-[58ch] text-lede text-[var(--ink-muted)] ${
+        className={`fa-hero-description mt-6 block max-w-[58ch] text-lede text-[var(--ink-muted)] ${
           isPersian ? "fa-hero-description" : ""
         }`}
       >
