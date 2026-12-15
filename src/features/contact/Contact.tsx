@@ -7,22 +7,18 @@ import { translations } from "../../i18n/translations";
 
 const channels = [
   {
-  },
-  {
     label: "GitHub",
     detail: { fa: "پروژه‌ها، کدها و تجربه‌ها", en: "Projects, code & experiments" },
     href: "https://github.com/Ali-jalili",
     mark: "GH",
-    number: "02",
-    external: true,
+    number: "01",
   },
   {
     label: "LinkedIn",
     detail: { fa: "ارتباط حرفه‌ای و همکاری", en: "Professional network & work" },
     href: "https://www.linkedin.com/in/ali--jalili",
     mark: "in",
-    number: "03",
-    external: true,
+    number: "02",
   },
 ];
 
@@ -63,6 +59,7 @@ function Contact() {
                 {copy.description}
               </p>
 
+              <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
               <a
                 href={`mailto:${emailAddress}`}
                 className="btn-primary group mt-8 inline-flex items-center gap-2"
@@ -97,7 +94,7 @@ function Contact() {
               </div>
 
               <div className="relative mt-3">
-                {channels.map((channel, index) => {
+                {channels.map((channel) => {
                   return (
                     <a
                       key={channel.label}
@@ -107,7 +104,7 @@ function Contact() {
                       className="group flex items-center gap-3 rounded-xl px-2 py-5 transition-colors duration-200 hover:bg-[var(--accent-glow)]"
                     >
                       <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[var(--line)] bg-[var(--surface)] text-[var(--accent-strong)] transition-colors duration-200 group-hover:border-[var(--accent-strong)]/40">
-                        <span className={`font-mono text-xs font-semibold ${channel.label === "Email" ? "text-[var(--accent-strong)]" : ""}`}>{channel.mark}</span>
+                        <span className="font-mono text-xs font-semibold">{channel.mark}</span>
                       </span>
 
                       <span className="min-w-0 flex-1">
@@ -115,7 +112,7 @@ function Contact() {
                           <span className="text-sm font-semibold text-[var(--ink)]">{channel.label}</span>
                           <span className="font-mono text-[9px] text-[var(--ink-faint)]">{channel.number}</span>
                         </span>
-                        <span dir="ltr" className="mt-1 block truncate text-start text-xs text-[var(--ink-faint)]">
+                        <span className="mt-1 block truncate text-start text-xs text-[var(--ink-faint)]">
                           {channel.detail[language]}
                         </span>
                       </span>
