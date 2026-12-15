@@ -62,7 +62,7 @@ function Contact() {
               <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
               <a
                 href={`mailto:${emailAddress}`}
-                className="btn-primary group mt-8 inline-flex items-center gap-2"
+                className="btn-primary group inline-flex items-center gap-2"
               >
                 <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
                 <span className={isPersian ? "fa-label" : ""}>{copy.startConversation}</span>
