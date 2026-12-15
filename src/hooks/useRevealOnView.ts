@@ -42,7 +42,7 @@ export function useRevealOnView(threshold = 0.2) {
 
       element.classList.add("motion-reveal");
 
-      if (reduceMotion) {
+      if (reduceMotion || typeof IntersectionObserver === "undefined") {
         element.classList.add("motion-reveal-visible");
         return;
       }

@@ -15,7 +15,7 @@ function Resume() {
     <section
       id="resume"
       dir={direction}
-      className="section-tight relative overflow-hidden py-8 md:py-10"
+      className="section-tight relative scroll-mt-20 overflow-hidden py-8 md:scroll-mt-16 md:py-10"
     >
       <div className="container">
         <div ref={revealRef}>

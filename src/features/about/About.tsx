@@ -14,7 +14,7 @@ function About() {
     <section
       id="about"
       dir={direction}
-      className="section-tight relative overflow-hidden"
+      className="section-tight relative scroll-mt-14 overflow-hidden md:scroll-mt-10"
     >
       <div className="container">
         <div

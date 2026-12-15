@@ -1,12 +1,15 @@
 /** @format */
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
 
+const THEME_STORAGE_KEY = "theme";
+const listeners = new Set<() => void>();
+
 function getInitialTheme(): Theme {
   try {
-    const savedTheme = window.localStorage.getItem("theme");
+    const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
 
     if (savedTheme === "dark" || savedTheme === "light") {
       return savedTheme;
@@ -18,26 +21,53 @@ function getInitialTheme(): Theme {
   return "light";
 }
 
-function useTheme() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
-
-  useEffect(() => {
+function applyTheme(theme: Theme) {
+  if (typeof document !== "undefined") {
     document.documentElement.dataset.theme = theme;
+  }
+}
 
-    try {
-      window.localStorage.setItem("theme", theme);
-    } catch {
-      // Theme switching still works for the current session when storage is unavailable.
-    }
-  }, [theme]);
+let currentTheme: Theme = getInitialTheme();
+applyTheme(currentTheme);
 
-  const toggleTheme = () => {
-    setTheme((current) => (current === "light" ? "dark" : "light"));
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
   };
+}
+
+function getSnapshot(): Theme {
+  return currentTheme;
+}
+
+function getServerSnapshot(): Theme {
+  return "light";
+}
+
+function toggleSharedTheme() {
+  currentTheme = currentTheme === "light" ? "dark" : "light";
+  applyTheme(currentTheme);
+
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
+  } catch {
+    // Theme switching still works for the current session when storage is unavailable.
+  }
+
+  listeners.forEach((listener) => listener());
+}
+
+function useTheme() {
+  const theme = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
 
   return {
     theme,
-    toggleTheme,
+    toggleTheme: toggleSharedTheme,
   };
 }
 

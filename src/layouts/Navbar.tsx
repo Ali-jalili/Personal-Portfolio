@@ -27,6 +27,7 @@ function Navbar() {
   const copy = translations[language];
   const [isOpen, setIsOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [activeSection, setActiveSection] = useActiveSection(sectionIds);
 
   const closeMenu = () => setIsOpen(false);
@@ -79,7 +80,10 @@ function Navbar() {
     if (!isOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeMenu();
+      if (event.key === "Escape") {
+        closeMenu();
+        menuButtonRef.current?.focus();
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -236,6 +240,7 @@ function Navbar() {
             {renderLanguageSwitcher(true)}
 
             <button
+              ref={menuButtonRef}
               type="button"
               aria-label={isOpen ? copy.nav.closeMenu : copy.nav.openMenu}
               aria-expanded={isOpen}
