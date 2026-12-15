@@ -83,7 +83,7 @@ function HeroIntro() {
 
       {/* Description */}
       <p
-        className={`fa-hero-description mt-6 block max-w-[58ch] text-lede text-[var(--ink-muted)] ${
+        className={`mt-6 block max-w-[58ch] text-lede text-[var(--ink-muted)] ${
           isPersian ? "fa-hero-description" : ""
         }`}
       >
