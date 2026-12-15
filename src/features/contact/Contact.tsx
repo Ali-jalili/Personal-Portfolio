@@ -7,16 +7,10 @@ import { translations } from "../../i18n/translations";
 
 const channels = [
   {
-    label: "Email",
-    detail: "ali.jalili.dev@gmail.com",
-    href: "https://mail.google.com/mail/?view=cm&fs=1&to=ali.jalili.dev%40gmail.com",
-    mark: "✉",
-    number: "01",
-    external: false,
   },
   {
     label: "GitHub",
-    detail: "github.com/Ali-jalili",
+    detail: { fa: "پروژه‌ها، کدها و تجربه‌ها", en: "Projects, code & experiments" },
     href: "https://github.com/Ali-jalili",
     mark: "GH",
     number: "02",
@@ -24,7 +18,7 @@ const channels = [
   },
   {
     label: "LinkedIn",
-    detail: "linkedin.com/in/ali--jalili",
+    detail: { fa: "ارتباط حرفه‌ای و همکاری", en: "Professional network & work" },
     href: "https://www.linkedin.com/in/ali--jalili",
     mark: "in",
     number: "03",
@@ -37,6 +31,7 @@ function Contact() {
   const { language, direction } = useLanguage();
   const copy = translations[language].contact;
   const isPersian = language === "fa";
+  const emailAddress = "ali.jalili.dev@gmail.com";
 
   return (
     <section
@@ -69,9 +64,7 @@ function Contact() {
               </p>
 
               <a
-                href={channels[0].href}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${emailAddress}`}
                 className="btn-primary group mt-8 inline-flex items-center gap-2"
               >
                 <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -83,22 +76,24 @@ function Contact() {
                   className={`transition-transform duration-200 group-hover:-translate-y-0.5 ${isPersian ? "group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5"}`}
                 />
               </a>
+                <span dir="ltr" className="text-xs text-[var(--ink-faint)]">{emailAddress}</span>
+              </div>
             </div>
 
-            <div className="contact-channel-panel relative min-w-0 overflow-hidden rounded-[1.65rem] border border-[var(--line)] bg-[var(--surface)] p-5 shadow-[0_20px_55px_rgba(20,24,40,0.055)] sm:p-6">
+            <div className="contact-channel-panel relative min-w-0 overflow-hidden rounded-[1.65rem] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[0_24px_65px_rgba(20,24,40,0.06)] sm:p-7">
               <div aria-hidden="true" className="pointer-events-none absolute -end-16 -top-20 h-52 w-52 rounded-full border border-[var(--accent)]/10" />
               <div aria-hidden="true" className="pointer-events-none absolute -end-8 -top-12 h-36 w-36 rounded-full border border-dashed border-[var(--line-strong)]/60" />
 
               <div className="relative flex items-center justify-between border-b border-[var(--line)] pb-4">
                 <div>
                   <span className={`block text-[10px] tracking-[0.17em] text-[var(--accent-strong)] ${isPersian ? "fa-eyebrow" : "font-mono uppercase"}`}>
-                    {isPersian ? "راه‌های ارتباطی" : "CONNECTION POINTS"}
+                    {isPersian ? "حضور آنلاین" : "AROUND THE WEB"}
                   </span>
                   <span className="mt-1.5 block text-sm font-medium text-[var(--ink)]">
-                    {isPersian ? "از اینجا شروع کنیم" : "Choose a channel"}
+                    {isPersian ? "بیشتر با کارم آشنا شو" : "Explore what I do"}
                   </span>
                 </div>
-                <span className="font-mono text-[10px] text-[var(--ink-faint)]">03 / 03</span>
+                <span className="font-mono text-[10px] text-[var(--ink-faint)]">02 / 02</span>
               </div>
 
               <div className="relative mt-3">
@@ -109,9 +104,9 @@ function Contact() {
                       href={channel.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center gap-3 rounded-xl px-2 py-4 transition-colors duration-200 hover:bg-[var(--accent-glow)]"
+                      className="group flex items-center gap-3 rounded-xl px-2 py-5 transition-colors duration-200 hover:bg-[var(--accent-glow)]"
                     >
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--accent-strong)] transition-colors duration-200 group-hover:border-[var(--accent-strong)]/40">
+                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[var(--line)] bg-[var(--surface)] text-[var(--accent-strong)] transition-colors duration-200 group-hover:border-[var(--accent-strong)]/40">
                         <span className={`font-mono text-xs font-semibold ${channel.label === "Email" ? "text-[var(--accent-strong)]" : ""}`}>{channel.mark}</span>
                       </span>
 
@@ -121,7 +116,7 @@ function Contact() {
                           <span className="font-mono text-[9px] text-[var(--ink-faint)]">{channel.number}</span>
                         </span>
                         <span dir="ltr" className="mt-1 block truncate text-start text-xs text-[var(--ink-faint)]">
-                          {channel.detail}
+                          {channel.detail[language]}
                         </span>
                       </span>
 
