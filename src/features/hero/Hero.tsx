@@ -77,11 +77,12 @@ function Hero() {
           <div className="relative z-10 max-w-3xl">
             <HeroIntro />
             <HeroActions />
+            <HeroVisual variant="mobile" />
             <HeroProof />
           </div>
 
           {/* Supporting visual follows the copy in the visual reading order. */}
-          <HeroVisual />
+          <HeroVisual variant="desktop" />
         </div>
 
         {/* Scroll cue */}
