@@ -50,11 +50,14 @@ export const translations = {
         email: "Email",
       },
       visual: {
-        eyebrow: "ENGINEERING MINDSET",
-        headingStart: "Clear interfaces.",
-        headingEnd: "Thoughtful engineering.",
+        eyebrow: "MY APPROACH",
+        sectionLabel: "HOW I APPROACH DEVELOPMENT",
+        headingStart: "Understand the problem.",
+        headingEnd: "Then build.",
         description:
-          "I’m interested in the engineering beneath a web app: shaping its application logic and architecture so the interface rests on a clear, dependable foundation.",
+          "Before choosing an approach, I take time to understand what a feature needs to do, how users will interact with it, and how its parts and data fit together. That understanding guides how I build it.",
+        focusLabel: "WHAT I LOOK AT",
+        focusAreas: ["Purpose & user flow", "Data & dependencies", "How parts connect"],
       },
     },
     about: {
@@ -268,11 +271,14 @@ export const translations = {
         email: "ایمیل",
       },
       visual: {
-        eyebrow: "نگاه مهندسی",
-        headingStart: "رابط‌های روشن.",
-        headingEnd: "مهندسی سنجیده.",
+        eyebrow: "رویکرد من",
+        sectionLabel: "نگاه من به توسعه",
+        headingStart: "اول مسئله را می‌فهمم،",
+        headingEnd: "بعد می‌سازم.",
         description:
-          "به مهندسی پشت یک اپلیکیشن وب علاقه دارم؛ به طراحی منطق برنامه و معماری‌ای که رابط کاربری بر پایهٔ ساختاری روشن و قابل اتکا شکل بگیرد.",
+          "پیش از انتخاب روش پیاده‌سازی، سعی می‌کنم بفهمم هر قابلیت قرار است چه مسئله‌ای را حل کند، کاربر چطور با آن تعامل دارد و بخش‌ها و داده‌های درگیر چه ارتباطی با هم دارند. این شناخت، مبنای تصمیم من برای پیاده‌سازی است.",
+        focusLabel: "مواردی که بررسی می‌کنم",
+        focusAreas: ["هدف و مسیر کاربر", "داده‌ها و وابستگی‌ها", "ارتباط بخش‌ها"],
       },
     },
     about: {
