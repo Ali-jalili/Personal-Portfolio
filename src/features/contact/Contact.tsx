@@ -1,6 +1,6 @@
 /** @format */
 
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { useRevealOnView } from "../../hooks/useRevealOnView";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { translations } from "../../i18n/translations";
@@ -10,7 +10,7 @@ const channels = [
     label: "Email",
     detail: "ali.jalili.dev@gmail.com",
     href: "https://mail.google.com/mail/?view=cm&fs=1&to=ali.jalili.dev%40gmail.com",
-    icon: Mail,
+    mark: "✉",
     number: "01",
     external: false,
   },
@@ -18,7 +18,7 @@ const channels = [
     label: "GitHub",
     detail: "github.com/Ali-jalili",
     href: "https://github.com/Ali-jalili",
-    icon: Github,
+    mark: "GH",
     number: "02",
     external: true,
   },
@@ -26,7 +26,7 @@ const channels = [
     label: "LinkedIn",
     detail: "linkedin.com/in/ali--jalili",
     href: "https://www.linkedin.com/in/ali--jalili",
-    icon: Linkedin,
+    mark: "in",
     number: "03",
     external: true,
   },
@@ -103,7 +103,6 @@ function Contact() {
 
               <div className="relative mt-3">
                 {channels.map((channel, index) => {
-                  const Icon = channel.icon;
                   return (
                     <a
                       key={channel.label}
@@ -113,7 +112,7 @@ function Contact() {
                       className="group flex items-center gap-3 rounded-xl px-2 py-4 transition-colors duration-200 hover:bg-[var(--accent-glow)]"
                     >
                       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--accent-strong)] transition-colors duration-200 group-hover:border-[var(--accent-strong)]/40">
-                        <Icon size={17} strokeWidth={1.6} aria-hidden="true" />
+                        <span className={`font-mono text-xs font-semibold ${channel.label === "Email" ? "text-[var(--accent-strong)]" : ""}`}>{channel.mark}</span>
                       </span>
 
                       <span className="min-w-0 flex-1">
