@@ -71,6 +71,14 @@
 }
 
 @font-face {
+  font-family: "Estedad";
+  src: url("./assets/fonts/Estedad[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Geist Mono";
   src: url("./assets/fonts/GeistMono-Medium.woff2") format("woff2");
   font-weight: 500;
@@ -169,7 +177,7 @@
 }
 
 html[lang="fa"] {
-  --font-display: "Vazirmatn", sans-serif;
+  --font-display: "Estedad", sans-serif;
   --font-body: "Vazirmatn", sans-serif;
   --font-serif: "Vazirmatn", sans-serif;
 
