@@ -20,6 +20,8 @@ function SkillCard({ skill, index, mobile = false }: SkillCardProps) {
   const { language, direction } = useLanguage();
   const copy = translations[language].skills;
   const isPersian = language === "fa";
+  const skillName =
+    copy.names[skill.name as keyof typeof copy.names] ?? skill.name;
   const descriptionKey = skill.name as keyof typeof translations.en.skills.descriptions;
   const categoryKey = skill.category as keyof typeof translations.en.skills.categories;
 
@@ -35,8 +37,8 @@ function SkillCard({ skill, index, mobile = false }: SkillCardProps) {
     <div
       ref={revealRef}
       role="group"
-      aria-label={skill.name}
-      aria-description={copy.descriptions[descriptionKey]}
+      aria-label={skillName}
+      aria-description={copy.descriptions[descriptionKey] || undefined}
       style={{ "--reveal-delay": `${0.1 + index * 0.05}s` } as CSSProperties}
       className={
         mobile ? "relative max-w-full" : `absolute z-20 ${skill.position}`
@@ -56,9 +58,9 @@ function SkillCard({ skill, index, mobile = false }: SkillCardProps) {
                 ? "break-words text-[11px] leading-tight"
                 : "block text-[14px] sm:text-[15px]"
             }`}
-            dir="ltr"
+            dir={skillName === skill.name ? "ltr" : direction}
           >
-            {skill.name}
+            {skillName}
           </span>
 
           <span

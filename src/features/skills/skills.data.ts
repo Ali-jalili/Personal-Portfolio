@@ -81,12 +81,10 @@ export const skills = [
     description: "Fast development tooling and optimized production builds.",
   },
   {
-    name: "AI-Assisted Software Development",
-    category: "Development",
+    name: "AI-Assisted Development",
+    category: "Workflow & Practices",
     icon: Sparkles,
     position: "left-[54%] bottom-[2%]",
     mobileWide: true,
-    description:
-      "AI-assisted workflows for exploring, building, and refining software.",
   },
 ];

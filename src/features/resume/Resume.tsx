@@ -296,22 +296,6 @@ function Resume() {
                 {copy.metadata.development}
               </span>
 
-              <span
-                aria-hidden="true"
-                className={`hidden h-3 w-px bg-[var(--line-strong)] ${
-                  isPersian ? "md:block" : "sm:block"
-                }`}
-              />
-
-              <span
-                className={`${
-                  isPersian
-                    ? "fa-meta fa-meta-medium"
-                    : "font-mono text-[11px] uppercase tracking-[0.14em]"
-                } text-[var(--accent-strong)]`}
-              >
-                {copy.metadata.availability}
-              </span>
             </div>
           </div>
         </div>

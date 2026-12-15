@@ -102,10 +102,10 @@ export const translations = {
     currently: {
       label: "Currently",
       sectionNumber: "05",
-      headingStart: "Building on my",
-      headingEmphasis: "experience.",
+      headingStart: "Building on what I've",
+      headingEmphasis: "learned.",
       introduction:
-        "My independent projects have shaped how I approach frontend development and continue to inform how I grow as an engineer.",
+        "I'm continuing to strengthen my frontend engineering skills, deepen my technical understanding, and prepare for my next opportunity to contribute to a development team.",
       focus: {
         building: {
           label: "01 — Engineering Growth",
@@ -129,15 +129,14 @@ export const translations = {
       sectionNumber: "06",
       cvLabel: "Curriculum Vitae",
       headingStart: "A closer look at my",
-      headingEmphasis: "background.",
+      headingEmphasis: "experience.",
       description:
-        "An overview of my frontend projects, technical skills, and approach to building web applications.",
+        "A concise overview of my independent projects, technical skills, and frontend development experience.",
       viewCv: "View CV",
       downloadPdf: "Download PDF",
       metadata: {
         projects: "Independent Projects",
         development: "Technical Skills",
-        availability: "Education",
       },
     },
     contact: {
@@ -164,11 +163,15 @@ export const translations = {
       headingStart: "The technologies I",
       headingEmphasis: "work with.",
       description: "I use them to build and develop web applications.",
+      names: {
+        "AI-Assisted Development": "AI-Assisted Development",
+      },
       categories: {
         Core: "Core",
         "UI & Styling": "UI & Styling",
         "Data & Backend": "Data & Backend",
         Development: "Development",
+        "Workflow & Practices": "Workflow & Practices",
       },
       centerTitle: "Building",
       centerSubtitle: "Product Stack",
@@ -176,25 +179,28 @@ export const translations = {
       technologyCount: "10 technologies",
       showDetailsFor: "Show details for",
       descriptions: {
-        React: "A component-based library for building interactive user interfaces.",
-        "Next.js": "A React framework for production web applications and full-stack experiences.",
-        TypeScript: "Typed JavaScript for safer, clearer application development.",
+        React:
+          "A component-based library for building interactive user interfaces.",
+        "Next.js":
+          "A React framework for production web applications and full-stack experiences.",
+        TypeScript:
+          "Typed JavaScript for safer, clearer application development.",
         JavaScript: "The language behind interactive behavior across the web.",
-        "Tailwind CSS": "Utility-first CSS for building consistent, responsive interfaces.",
+        "Tailwind CSS":
+          "Utility-first CSS for building consistent, responsive interfaces.",
         Supabase: "Open-source backend tools for auth, data, and storage.",
-        PostgreSQL: "A relational database for structured, dependable application data.",
-        "Git / GitHub": "Version control and collaboration for shipping software.",
+        PostgreSQL:
+          "A relational database for structured, dependable application data.",
+        "Git / GitHub":
+          "Version control and collaboration for shipping software.",
         Vite: "Fast development tooling and optimized production builds.",
-        "AI-Assisted Software Development":
-          "AI-assisted workflows for exploring, building, and refining software.",
       },
     },
     projects: {
       sectionLabel: "Projects",
       headingStart: "Things I've",
       headingEmphasis: "built.",
-      description:
-        "Web applications built to solve real problems.",
+      description: "Web applications built to solve real problems.",
       countUnit: "projects",
       architectureDetails: "Architecture & Details",
       production: "Production",
@@ -313,10 +319,10 @@ export const translations = {
     currently: {
       label: "این روزها",
       sectionNumber: "۰۵",
-      headingStart: "ادامهٔ مسیر با تکیه بر",
-      headingEmphasis: "تجربه‌هایم.",
+      headingStart: "بر پایهٔ آموخته‌هایم",
+      headingEmphasis: "پیش می‌روم.",
       introduction:
-        "پروژه‌های مستقلم رویکردم به توسعهٔ فرانت‌اند را شکل داده‌اند و همچنان مبنای رشد من به‌عنوان یک مهندس هستند.",
+        "به تقویت مهارت‌هایم در مهندسی فرانت‌اند و عمیق‌تر کردن درک فنی‌ام ادامه می‌دهم و برای فرصتی تازه جهت همکاری و مشارکت در یک تیم توسعه آماده می‌شوم.",
       focus: {
         building: {
           label: "۰۱ — رشد مهندسی",
@@ -340,15 +346,14 @@ export const translations = {
       sectionNumber: "۰۶",
       cvLabel: "سوابق و توانمندی‌ها",
       headingStart: "نگاهی دقیق‌تر به",
-      headingEmphasis: "پیشینهٔ حرفه‌ای‌ام.",
+      headingEmphasis: "تجربه‌هایم.",
       description:
-        "مروری بر پروژه‌های فرانت‌اند، مهارت‌های فنی و رویکردم در ساخت اپلیکیشن‌های وب.",
+        "مروری مختصر بر پروژه‌های مستقلم، مهارت‌های فنی و تجربه‌ام در توسعهٔ فرانت‌اند.",
       viewCv: "مشاهدهٔ رزومه",
       downloadPdf: "دریافت فایل PDF",
       metadata: {
         projects: "پروژه‌های مستقل",
         development: "مهارت‌های فنی",
-        availability: "تحصیلات",
       },
     },
     contact: {
@@ -376,11 +381,15 @@ export const translations = {
       headingEmphasis: "کار می‌کنم.",
       description:
         "از آن‌ها برای ساخت و توسعهٔ اپلیکیشن‌های وب استفاده می‌کنم.",
+      names: {
+        "AI-Assisted Development": "AI-Assisted Development",
+      },
       categories: {
         Core: "پایه",
         "UI & Styling": "رابط و استایل",
         "Data & Backend": "داده و بک‌اند",
         Development: "توسعه",
+        "Workflow & Practices": "گردش‌کار و شیوه‌های توسعه",
       },
       centerTitle: "ساخت",
       centerSubtitle: "فناوری‌های فرانت‌اند",
@@ -397,23 +406,19 @@ export const translations = {
         JavaScript: "زبان برنامه‌نویسی برای پیاده‌سازی رفتارهای تعاملی در وب.",
         "Tailwind CSS":
           "ابزار CSS مبتنی بر کلاس‌های کاربردی برای ساخت رابط‌های یکپارچه و واکنش‌گرا.",
-        Supabase:
-          "ابزارهای بک‌اند متن‌باز برای احراز هویت، داده و ذخیره‌سازی.",
+        Supabase: "ابزارهای بک‌اند متن‌باز برای احراز هویت، داده و ذخیره‌سازی.",
         PostgreSQL:
           "پایگاه دادهٔ رابطه‌ای برای نگه‌داری داده‌های ساختاریافته و قابل‌اعتماد.",
         "Git / GitHub":
           "کنترل نسخه و همکاری تیمی برای توسعه و انتشار نرم‌افزار.",
         Vite: "ابزار توسعهٔ سریع و تولید نسخهٔ نهاییِ بهینه.",
-        "AI-Assisted Software Development":
-          "استفاده از هوش مصنوعی برای بررسی ایده‌ها، ساخت و بهبود نرم‌افزار.",
       },
     },
     projects: {
       sectionLabel: "پروژه‌ها",
       headingStart: "پروژه‌هایی که",
       headingEmphasis: "ساخته‌ام.",
-      description:
-        "اپلیکیشن‌هایی که برای حل مسئله‌های واقعی ساخته‌ام.",
+      description: "اپلیکیشن‌هایی که برای حل مسئله‌های واقعی ساخته‌ام.",
       countUnit: "پروژه",
       architectureDetails: "معماری و جزئیات",
       production: "عملیاتی",

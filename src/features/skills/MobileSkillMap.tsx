@@ -21,7 +21,7 @@ const nodePositions: Record<string, string> = {
   PostgreSQL: "right-0 top-[222px] w-[46%]",
   "Git / GitHub": "left-0 top-[296px] w-[46%]",
   Vite: "right-0 top-[296px] w-[46%]",
-  "AI-Assisted Software Development":
+  "AI-Assisted Development":
     "left-1/2 top-[370px] w-[78%] -translate-x-1/2",
 };
 
@@ -83,24 +83,33 @@ function MobileSkillMap() {
         </svg>
 
         {skills.map((skill) => (
-          <MobileSkillNode
-            key={skill.name}
-            skill={skill}
-            selected={skill.name === selectedName}
-            onSelect={() => setSelectedName(skill.name)}
-            direction={direction}
-            label={copy.showDetailsFor}
-            category={
-              copy.categories[
-                skill.category as keyof typeof translations.en.skills.categories
-              ]
-            }
-            description={
-              copy.descriptions[
-                skill.name as keyof typeof translations.en.skills.descriptions
-              ]
-            }
-          />
+          (() => {
+            const name =
+              copy.names[skill.name as keyof typeof copy.names] ?? skill.name;
+
+            return (
+              <MobileSkillNode
+                key={skill.name}
+                skill={skill}
+                name={name}
+                nameDirection={name === skill.name ? "ltr" : direction}
+                selected={skill.name === selectedName}
+                onSelect={() => setSelectedName(skill.name)}
+                direction={direction}
+                label={copy.showDetailsFor}
+                category={
+                  copy.categories[
+                    skill.category as keyof typeof translations.en.skills.categories
+                  ]
+                }
+                description={
+                  copy.descriptions[
+                    skill.name as keyof typeof translations.en.skills.descriptions
+                  ]
+                }
+              />
+            );
+          })()
         ))}
       </div>
 
@@ -110,16 +119,20 @@ function MobileSkillMap() {
 
 type MobileSkillNodeProps = {
   skill: Skill;
+  name: string;
+  nameDirection: "ltr" | "rtl";
   selected: boolean;
   onSelect: () => void;
   direction: "ltr" | "rtl";
   label: string;
   category: string;
-  description: string;
+  description?: string;
 };
 
 function MobileSkillNode({
   skill,
+  name,
+  nameDirection,
   selected,
   onSelect,
   direction,
@@ -133,8 +146,8 @@ function MobileSkillNode({
     <button
       type="button"
       aria-pressed={selected}
-      aria-label={`${label} ${skill.name}`}
-      aria-description={description}
+      aria-label={`${label} ${name}`}
+      aria-description={description || undefined}
       onClick={onSelect}
       dir={direction}
       className={`absolute z-10 flex min-h-[58px] items-center gap-2.5 rounded-2xl border px-3 py-2.5 text-left transition-[border-color,background-color,transform,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] ${
@@ -159,8 +172,8 @@ function MobileSkillNode({
       </span>
 
       <span className="min-w-0">
-        <span className="block break-words font-mono text-[12px] font-medium leading-[1.25] tracking-[-0.02em] text-[var(--ink)]" dir="ltr">
-          {skill.name}
+        <span className="block break-words font-mono text-[12px] font-medium leading-[1.25] tracking-[-0.02em] text-[var(--ink)]" dir={nameDirection}>
+          {name}
         </span>
         <span
           className={`mt-1 block font-mono text-[7px] uppercase tracking-[0.14em] text-[var(--ink-faint)] ${
