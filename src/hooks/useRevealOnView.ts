@@ -3,45 +3,36 @@
 import { useCallback } from "react";
 
 /*
- * A single shared IntersectionObserver is used for every reveal element on
- * the page. Previously each section (and even each SkillCard) created its own
- * observer, which stacked up ~10+ observers firing on the same scroll frame
- * and contributed to the initial jank.
- *
- * The public API is unchanged: useRevealOnView(threshold) still returns a ref
- * callback. Per-element thresholds are kept in a Map and read by the one
- * shared observer at intersection time.
+ * Reveal elements share one IntersectionObserver per threshold value rather than
+ * creating a separate observer per component instance, avoiding redundant
+ * observers on scroll while honoring each caller's threshold.
  */
 
-const thresholds = new Map<HTMLElement, number>();
+const observers = new Map<number, IntersectionObserver>();
 
 const reduceMotion =
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-let shared: IntersectionObserver | null = null;
+function getObserver(threshold: number) {
+  const existing = observers.get(threshold);
+  if (existing) return existing;
 
-function getSharedObserver() {
-  if (shared) return shared;
-
-  shared = new IntersectionObserver(
+  const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
 
         const element = entry.target as HTMLElement;
         element.classList.add("motion-reveal-visible");
-
-        thresholds.delete(element);
-        shared?.unobserve(element);
+        observer.unobserve(element);
       }
     },
-    // The observer only needs to know *when* each element enters the
-    // viewport; the reveal animation handles the actual offset.
-    { threshold: 0 },
+    { threshold },
   );
 
-  return shared;
+  observers.set(threshold, observer);
+  return observer;
 }
 
 export function useRevealOnView(threshold = 0.2) {
@@ -56,8 +47,7 @@ export function useRevealOnView(threshold = 0.2) {
         return;
       }
 
-      thresholds.set(element, threshold);
-      getSharedObserver().observe(element);
+      getObserver(threshold).observe(element);
     },
     [threshold],
   );

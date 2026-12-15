@@ -10,7 +10,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import type { Project } from "../../types/project";
-import { useEffect } from "react";
+import { useEffect, useId, useRef } from "react";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { translations } from "../../i18n/translations";
 
@@ -19,22 +19,106 @@ interface ProjectModalProps {
   onClose: () => void;
 }
 
+const FOCUSABLE_SELECTOR = [
+  "a[href]",
+  "button:not([disabled])",
+  "textarea:not([disabled])",
+  "input:not([disabled])",
+  "select:not([disabled])",
+  '[tabindex]:not([tabindex="-1"])',
+].join(", ");
+
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const { language } = useLanguage();
   const isPersian = language === "fa";
   const copy = translations[language].projects.modal;
+  const titleId = useId();
+  const modalRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  const isOpen = Boolean(project);
 
   useEffect(() => {
-    if (!project) return;
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previouslyFocusedElement =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     const previousOverflow = document.body.style.overflow;
 
     document.body.style.overflow = "hidden";
+    modalRef.current?.focus({ preventScroll: true });
+
+    const getFocusableElements = () => {
+      const container = modalRef.current;
+      if (!container) return [];
+
+      return Array.from(
+        container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+      ).filter(
+        (element) =>
+          !element.hasAttribute("hidden") &&
+          getComputedStyle(element).display !== "none" &&
+          getComputedStyle(element).visibility !== "hidden",
+      );
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const container = modalRef.current;
+      if (!container) return;
+
+      const focusable = getFocusableElements();
+      if (focusable.length === 0) {
+        event.preventDefault();
+        container.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey) {
+        if (
+          active === first ||
+          active === container ||
+          !container.contains(active)
+        ) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (
+        active === last ||
+        active === container ||
+        !container.contains(active)
+      ) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
 
     return () => {
+      document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
+      if (previouslyFocusedElement?.isConnected) {
+        previouslyFocusedElement.focus({ preventScroll: true });
+      }
     };
-  }, [project]);
+  }, [isOpen]);
 
   if (!project) return null;
 
@@ -51,6 +135,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         className="fixed inset-0 z-[9999] flex items-center justify-center p-4 md:p-8 bg-black/75 backdrop-blur-md overflow-hidden"
       >
         <motion.div
+          ref={modalRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={titleId}
+          tabIndex={-1}
           initial={{ opacity: 0, scale: 0.95, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
@@ -60,10 +149,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           /* 
             max-h-[85vh] و overflow-y-auto اسکرول را فقط به داخلِ باکسِ مودال محدود می‌کند.
           */
-          className="relative w-full max-w-4xl max-h-[85vh] overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-6 md:p-8 shadow-2xl"
+          className="relative w-full max-w-4xl max-h-[85vh] overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-6 md:p-8 shadow-2xl focus:outline-none"
         >
           {/* Close Button - کاملا شناور روی محتوای داخلی مودال */}
           <button
+            type="button"
             onClick={onClose}
             aria-label={copy.close}
             className="sticky top-0 float-end z-30 rounded-full border border-[var(--line)] bg-[var(--surface-soft)] p-2 text-[var(--ink-muted)] hover:text-[var(--ink)] shadow-md transition"
@@ -83,6 +173,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               {copy.caseStudyArchitecture}
             </span>
             <h2
+              id={titleId}
               className={`${
                 isPersian
                   ? "text-heading"

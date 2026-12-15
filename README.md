@@ -17,7 +17,7 @@ Live site: <https://ali-jalili.vercel.app/>
 - **Responsive layout** — distinct compositions for mobile, tablet, and desktop.
 - **Project showcase** — a layered, animated project stage with a selector and a detailed case-study modal for each project.
 - **Interactive UI** — reveal-on-scroll and pointer-tracked 3D effects using Framer Motion.
-- **Lazy-loaded sections** — page sections load on demand to keep the initial bundle small.
+- **Lazy-loaded sections** — below-the-fold sections are code-split with `React.lazy` and `Suspense` into separate chunks that load asynchronously after mount, keeping the initial bundle small.
 
 ## Tech stack
 

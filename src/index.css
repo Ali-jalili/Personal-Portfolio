@@ -21,22 +21,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Bricolage Ali Test";
-  src: url("./assets/fonts/BricolageGrotesque-SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: optional;
-}
-
-@font-face {
-  font-family: "Instrument Jalili Test";
-  src: url("./assets/fonts/InstrumentSerif-Italic.woff2.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: optional;
-}
-
 
 @font-face {
   font-family: "Geist";
@@ -362,11 +346,7 @@ html[lang="fa"] p {
 
 .hero-name {
   margin-inline-start: 0;
-}
-
-.hero-name .serif-italic {
-  font-family: inherit;
-  font-style: normal;
+  animation: hero-name-reveal 0.7s var(--ease-out) both;
 }
 
 @media (max-width: 767px) {
@@ -381,25 +361,6 @@ html[lang="fa"] p {
   font-weight: 600;
   line-height: 0.88;
   letter-spacing: -0.055em;
-}
-
-/* Keep the title in the system font while testing Bricolage on “Ali” only. */
-.hero-name {
-  font-family: system-ui, sans-serif;
-}
-
-.hero-name > .block:first-child {
-  font-family: "Bricolage Ali Test", sans-serif;
-}
-
-.hero-name > .block:nth-child(2) .serif-italic {
-  font-family: "Instrument Jalili Test", serif;
-  font-style: italic;
-  font-weight: 400;
-}
-
-.hero-name {
-  animation: hero-name-reveal 0.7s var(--ease-out) both;
 }
 
 @keyframes hero-name-reveal {
