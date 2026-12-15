@@ -50,11 +50,11 @@ export const translations = {
         email: "Email",
       },
       visual: {
-        eyebrow: "MY APPROACH",
-        headingStart: "Think it through.",
-        headingEnd: "Then build.",
+        eyebrow: "ENGINEERING MINDSET",
+        headingStart: "Clear interfaces.",
+        headingEnd: "Thoughtful engineering.",
         description:
-          "I try to work through problems on my own before looking for answers. When I reach the limits of what I know, I learn what's missing, put it into practice, and review the result.",
+          "I’m interested in the engineering beneath a web app: shaping its application logic and architecture so the interface rests on a clear, dependable foundation.",
       },
     },
     about: {
@@ -268,11 +268,11 @@ export const translations = {
         email: "ایمیل",
       },
       visual: {
-        eyebrow: "رویکرد من",
-        headingStart: "اول فکر می‌کنم،",
-        headingEnd: "بعد می‌سازم.",
+        eyebrow: "نگاه مهندسی",
+        headingStart: "رابط‌های روشن.",
+        headingEnd: "مهندسی سنجیده.",
         description:
-          "سعی می‌کنم قبل از پیدا کردن پاسخ، خودم مسئله را بررسی و برای حل آن تلاش کنم. وقتی به محدودیت دانسته‌هایم می‌رسم، سعی می‌کنم آنچه را نمی‌دانم یاد بگیرم، در عمل به کار ببرم و نتیجه را ارزیابی کنم.",
+          "به مهندسی پشت یک اپلیکیشن وب علاقه دارم؛ به طراحی منطق برنامه و معماری‌ای که رابط کاربری بر پایهٔ ساختاری روشن و قابل اتکا شکل بگیرد.",
       },
     },
     about: {
