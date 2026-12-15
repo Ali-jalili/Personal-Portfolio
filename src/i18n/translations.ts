@@ -57,7 +57,7 @@ export const translations = {
         description:
           "Before choosing an approach, I take time to understand what a feature needs to do, how users will interact with it, and how its parts and data fit together. That understanding guides how I build it.",
         focusLabel: "WHAT I LOOK AT",
-        focusAreas: ["Purpose & user flow", "Data & dependencies", "How parts connect"],
+        focusAreas: ["User flow", "Data links", "Connections"],
       },
     },
     about: {
@@ -278,7 +278,7 @@ export const translations = {
         description:
           "پیش از انتخاب روش پیاده‌سازی، سعی می‌کنم بفهمم هر قابلیت قرار است چه مسئله‌ای را حل کند، کاربر چطور با آن تعامل دارد و بخش‌ها و داده‌های درگیر چه ارتباطی با هم دارند. این شناخت، مبنای تصمیم من برای پیاده‌سازی است.",
         focusLabel: "مواردی که بررسی می‌کنم",
-        focusAreas: ["هدف و مسیر کاربر", "داده‌ها و وابستگی‌ها", "ارتباط بخش‌ها"],
+        focusAreas: ["مسیر کاربر", "ارتباط داده‌ها", "وابستگی‌ها"],
       },
     },
     about: {
