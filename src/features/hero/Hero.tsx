@@ -69,7 +69,7 @@ function Hero() {
             grid
             items-center
             gap-12
-            lg:grid-cols-[1fr_0.72fr]
+            lg:grid-cols-[1fr_0.9fr]
             lg:gap-16
           "
         >
