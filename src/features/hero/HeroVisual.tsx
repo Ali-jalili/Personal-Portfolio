@@ -9,9 +9,9 @@ function HeroVisual() {
   const { language, direction } = useLanguage();
   const copy = translations[language].hero.visual;
   const isPersian = language === "fa";
-  const stages = isPersian
-    ? ["بررسی", "یادگیری", "ساخت", "بازبینی"]
-    : ["Analyze", "Learn", "Build", "Review"];
+  const focusAreas = isPersian
+    ? ["رابط کاربری", "منطق برنامه", "معماری"]
+    : ["INTERFACES", "APPLICATION LOGIC", "ARCHITECTURE"];
 
   return (
     <motion.div
@@ -39,7 +39,7 @@ function HeroVisual() {
 
         <div className="relative flex items-center justify-between">
           <span className="font-mono text-[10px] tracking-[0.18em] text-[var(--ink-faint)]">
-            {isPersian ? "رویکرد من" : "MY APPROACH"}
+            {copy.eyebrow}
           </span>
           <span className="font-mono text-[10px] text-[var(--ink-faint)]"><span dir="ltr">2026</span></span>
         </div>
@@ -48,7 +48,7 @@ function HeroVisual() {
           <div className="mb-3 flex items-center gap-2">
             <span className="h-px w-7 bg-[var(--accent-strong)]" />
             <span className="font-mono text-[9px] tracking-[0.18em] text-[var(--ink-faint)]">
-              {isPersian ? "از مسئله تا راه‌حل" : "FROM PROBLEM TO SOLUTION"}
+              {isPersian ? "تمرکز من در مهندسی فرانت‌اند" : "FRONTEND ENGINEERING"}
             </span>
           </div>
 
@@ -68,30 +68,21 @@ function HeroVisual() {
 
         <div className="relative mt-6 border-t border-[var(--line)] pt-4">
           <div className="mb-3 flex items-center justify-between">
-            <span className="font-mono text-[9px] tracking-[0.16em] text-[var(--ink-faint)]">
-              {isPersian ? "چرخهٔ حل مسئله" : "PROBLEM-SOLVING LOOP"}
+            <span className={`text-[9px] tracking-[0.16em] text-[var(--ink-faint)] ${isPersian ? "fa-eyebrow" : "font-mono uppercase"}`}>
+              {isPersian ? "سه بُعد مهندسی فرانت‌اند" : "THREE ENGINEERING LAYERS"}
             </span>
-            <span className="font-mono text-[9px] text-[var(--accent-strong)]">01 — 04</span>
+            <span className="font-mono text-[9px] text-[var(--accent-strong)]">03 / 03</span>
           </div>
 
-          <div className="flex items-center gap-1.5">
-            {stages.map((stage, index) => (
-              <div key={stage} className="flex min-w-0 flex-1 items-center gap-1.5">
-                <div className="min-w-0 flex-1">
-                  <div className="mb-1.5 flex items-center gap-1.5">
-                    <span className="font-mono text-[9px] text-[var(--accent-strong)]">0{index + 1}</span>
-                    <span className="h-px flex-1 bg-[var(--line-strong)]" />
-                  </div>
-                  <span className={`block truncate text-[10px] font-medium text-[var(--ink-muted)] ${isPersian ? "fa-meta" : ""}`}>
-                    {stage}
-                  </span>
-                </div>
-                {index < stages.length - 1 && (
-                  <span aria-hidden="true" className="mb-0.5 text-[10px] text-[var(--ink-faint)]">
-                    {isPersian ? "←" : "→"}
-                  </span>
-                )}
-              </div>
+          <div className="flex flex-wrap gap-2">
+            {focusAreas.map((area, index) => (
+              <span
+                key={area}
+                className={`inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-[9px] font-medium text-[var(--ink-muted)] ${isPersian ? "fa-meta" : "font-mono tracking-[0.04em]"}`}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-strong)]" />
+                {area}
+              </span>
             ))}
           </div>
         </div>
