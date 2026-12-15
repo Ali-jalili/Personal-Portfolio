@@ -98,7 +98,7 @@ function Navbar() {
     };
     const handleScroll = () => closeMenu();
     const handleResize = () => {
-      if (window.innerWidth >= 768) closeMenu();
+      if (window.innerWidth >= 1024) closeMenu();
     };
 
     document.addEventListener("pointerdown", handlePointerDown);
@@ -164,7 +164,7 @@ function Navbar() {
 
           {/* Desktop Navigation */}
 
-          <div className="hidden items-center gap-7 md:flex">
+          <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-5 lg:flex">
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -173,7 +173,7 @@ function Navbar() {
                 className={`
                   relative
                   rounded-full
-                  px-2.5
+                  px-2
                   py-1.5
                   font-sans
                   text-[14px]
@@ -204,7 +204,7 @@ function Navbar() {
 
           {/* Desktop Actions */}
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-3 lg:flex">
             <ThemeToggle />
             {renderLanguageSwitcher()}
 
@@ -235,7 +235,7 @@ function Navbar() {
 
           {/* Mobile Controls */}
 
-          <div className="flex items-center gap-1.5 md:hidden">
+          <div className="flex items-center gap-1.5 lg:hidden">
             <ThemeToggle />
             {renderLanguageSwitcher(true)}
 
@@ -306,7 +306,7 @@ function Navbar() {
                   p-3
                   shadow-[0_20px_50px_rgba(0,0,0,0.08)]
                   backdrop-blur-xl
-                  md:hidden
+                  lg:hidden
                 "
               >
                 <div className="flex flex-col">
