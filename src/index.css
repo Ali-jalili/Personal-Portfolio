@@ -484,7 +484,9 @@ html[lang="fa"] #hero .btn-ghost {
 }
 
 html[lang="fa"] #hero .fa-hero-note {
-  max-width: 19rem;
+  display: block;
+  width: 100%;
+  max-width: none;
   font-size: 0.9375rem;
   line-height: 1.8;
 }
