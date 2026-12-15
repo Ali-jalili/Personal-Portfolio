@@ -52,12 +52,12 @@ function AboutSystemMap({ isPersian }: { isPersian: boolean }) {
     id: GraphNode;
     x: number;
     y: number;
-    radius: number;
+    width: number;
   }[] = [
-    { id: "logic", x: 86, y: 76, radius: 25 },
-    { id: "data", x: 346, y: 76, radius: 25 },
-    { id: "dependencies", x: 84, y: 265, radius: 28 },
-    { id: "behavior", x: 351, y: 263, radius: 25 },
+    { id: "logic", x: 86, y: 76, width: 82 },
+    { id: "data", x: 346, y: 76, width: 76 },
+    { id: "dependencies", x: 91, y: 265, width: 126 },
+    { id: "behavior", x: 346, y: 263, width: 102 },
   ];
 
   const activate = (node: GraphNode) => setActiveNode(node);
@@ -93,6 +93,14 @@ function AboutSystemMap({ isPersian }: { isPersian: boolean }) {
           ry="88"
           transform="rotate(32 215 164)"
           className="about-map-orbit"
+        />
+        <ellipse
+          cx="215"
+          cy="164"
+          rx="112"
+          ry="66"
+          transform="rotate(-28 215 164)"
+          className="about-map-orbit about-map-orbit-inner"
         />
 
         <g className="about-map-links">
@@ -186,13 +194,21 @@ function AboutSystemMap({ isPersian }: { isPersian: boolean }) {
               if (event.key === "Escape") reset();
             }}
           >
-            <circle
-              cx={node.x}
-              cy={node.y}
-              r={node.radius}
+            <rect
+              x={node.x - node.width / 2}
+              y={node.y - 19}
+              width={node.width}
+              height="38"
+              rx="19"
               className={activeNode === node.id ? "is-active" : ""}
             />
-            <text x={node.x} y={node.y + 4} textAnchor="middle">
+            <circle
+              cx={node.x - node.width / 2 + 12}
+              cy={node.y}
+              r="3"
+              className="about-map-node-indicator"
+            />
+            <text x={node.x + 5} y={node.y + 4} textAnchor="middle">
               {copy.nodes[node.id]}
             </text>
           </g>
@@ -250,22 +266,31 @@ function AboutSystemMap({ isPersian }: { isPersian: boolean }) {
           filter: drop-shadow(0 0 3px var(--accent-strong));
         }
         .about-system-map .about-map-node { cursor: pointer; outline: none; }
-        .about-system-map .about-map-node circle {
+        .about-system-map .about-map-orbit-inner {
+          opacity: .38;
+          stroke-dasharray: 1 7;
+        }
+        .about-system-map .about-map-node rect {
           fill: var(--surface, transparent);
           stroke: var(--line-strong);
-          stroke-width: 1.5;
-          transition: fill .25s ease, stroke .25s ease, stroke-width .25s ease;
+          stroke-width: 1.35;
+          transition: fill .25s ease, stroke .25s ease, stroke-width .25s ease, filter .25s ease;
         }
-        .about-system-map .about-map-node circle.is-active,
-        .about-system-map .about-map-node:hover circle,
-        .about-system-map .about-map-node:focus-visible circle {
-          fill: color-mix(in srgb, var(--accent-strong) 9%, var(--surface));
+        .about-system-map .about-map-node rect.is-active,
+        .about-system-map .about-map-node:hover rect,
+        .about-system-map .about-map-node:focus-visible rect {
+          fill: color-mix(in srgb, var(--accent-strong) 10%, var(--surface, transparent));
           stroke: var(--accent-strong);
-          stroke-width: 2.3;
+          stroke-width: 2;
+          filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--accent-strong) 13%, transparent));
+        }
+        .about-system-map .about-map-node-indicator {
+          fill: var(--accent-strong);
+          opacity: .8;
         }
         .about-system-map .about-map-node text {
           fill: var(--ink);
-          font-size: 12px;
+          font-size: 11.5px;
           font-weight: 600;
           pointer-events: none;
         }
@@ -360,6 +385,9 @@ function About() {
                 </p>
                 <p className="mt-5 text-base leading-8 text-[var(--ink-muted)]">
                   {copy.paragraphs[1]}
+                </p>
+                <p className="mt-5 text-base leading-8 text-[var(--ink-muted)]">
+                  {copy.paragraphs[2]}
                 </p>
               </div>
             </div>
